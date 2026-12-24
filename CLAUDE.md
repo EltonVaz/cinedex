@@ -25,13 +25,16 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 
 - Secrets live only in server environment variables. Provider modules import `server-only`.
 - Never use the `NEXT_PUBLIC_` prefix for keys or secrets.
-- Use Server Components and Route Handlers. No Cache Components or PPR before v0.1.0.
+- Use Server Components and Route Handlers. No Cache Components or PPR before the MVP release (`v2027.1.0`).
 - When added, keep `drizzle-orm` on 0.45.x (not 1.0) and `better-auth` on 1.7.x (not 1.8). Record the exact pinned versions here, including `drizzle-kit`.
 
 ## Workflow
 
-- One issue per branch; PRs into `main`.
+- Branches (0006): `dev` is the default branch (QA); `main` is production.
+- One issue per branch, created from `dev`; PRs into `dev`, squash-merged. Never commit directly to `dev` or `main`.
+- Only release PRs from `dev` and hotfixes go into `main`, using a merge commit.
 - Use Conventional Commits.
+- Releases are tagged on `main` as `vYEAR.RELEASE.PATCH` (0007). `package.json` stays at `0.0.0` until the first release.
 - Never commit `.env` files. Only `.env.example` is tracked, and it holds no values.
 
 ## Undecided: do not assume

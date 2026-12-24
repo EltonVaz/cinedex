@@ -46,7 +46,7 @@ Challenge this split if the research suggests a different one. For example, if a
 2. ~~Tech stack~~: decided in 0003.
 3. ~~Database~~: decided in 0004.
 4. ~~Authentication~~: decided in 0005.
-5. Hosting and deployment for frontend, backend, and database. Also decide whether to buy a custom domain (would unlock auth email; see 0005).
+5. Hosting and deployment for frontend, backend, and database. Must support separate QA and production environments (see 0006). Also decide whether to buy a custom domain (would unlock auth email; see 0005).
 6. CI/CD and testing approach (GitHub-based).
 
 ## What this project should demonstrate
@@ -55,7 +55,8 @@ Real user auth, sensible schema design, third-party API integration with caching
 ## Process
 - Sprint 0: research and decisions, repo setup, CI, hello-world deploy, templates
 - Flexible-length sprints, one milestone each
-- Releases follow semantic versioning, planned after the stack and scope are decided. The first release (v0.1.0) is the deployed MVP.
+- Branching: feature branches → `dev` (QA) → `main` (production). See 0006.
+- Releases use calendar versioning, `vYEAR.RELEASE.PATCH` (see 0007). The first release (`v2027.1.0`) is the deployed MVP.
 
 ## Current status
 - [ ] Accounts created as needed
@@ -75,3 +76,5 @@ Real user auth, sensible schema design, third-party API integration with caching
 - 0003 (2026-12-18): Next.js 16 (App Router, React, TypeScript) as a single full-stack app; no BaaS as the application backend. Favors Vercel for hosting and a serverless-friendly database. See `docs/decisions/0003-tech-stack.md`.
 - 0004 (2026-12-24): Neon Postgres (free plan) with Drizzle ORM (pinned 0.45.x) and drizzle-kit SQL migrations; `pg` driver on Neon's pooled URL; local Docker Postgres and a Postgres service container in CI. See `docs/decisions/0004-database-and-data-access.md`.
 - 0005 (2026-12-24): Better Auth (1.7.x) with the Drizzle adapter; MVP sign-in is GitHub OAuth plus email/password without verification (plus a seeded demo account); database sessions. Email verification, reset, and magic links wait for a verified sending domain. See `docs/decisions/0005-authentication.md`.
+- 0006 (2026-12-24): Two long-lived branches mapped to environments: `dev` (default, QA) and `main` (production). Feature PRs squash into `dev`; release PRs merge `dev` into `main` and are tagged. No release branches for now. See `docs/decisions/0006-branching-and-environments.md`.
+- 0007 (2026-12-24): Calendar versioning for releases, `vYEAR.RELEASE.PATCH`; the MVP is `v2027.1.0`. See `docs/decisions/0007-release-versioning.md`.
