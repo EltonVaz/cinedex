@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cinedex
 
-## Getting Started
+A movie tracking web app for finding, rating, and saving movies to watch.
 
-First, run the development server:
+**Status:** early development, not deployed yet
+
+## Planned MVP
+
+- Search for movies and view details
+- User accounts
+- Movie ratings
+- Watchlist
+
+The MVP scope is not final.
+
+## Tech stack
+
+- Next.js 16 (App Router), React, and TypeScript
+- Tailwind CSS
+- Neon Postgres (chosen, not yet added)
+- Drizzle ORM (chosen, not yet added)
+- Better Auth (chosen, not yet added)
+- Hosting and CI/CD: to be decided
+
+## Getting started
+
+Requires Node 24.
 
 ```bash
+nvm use
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+[.env.example](.env.example) lists the variables needed by upcoming features.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Documentation
 
-## Learn More
+- [Project brief](docs/project-brief.md)
+- Decision records:
+  - [0001: Movie metadata, posters, and external ratings sources](docs/decisions/0001-movie-metadata-and-ratings-sources.md)
+  - [0002: Streaming availability source](docs/decisions/0002-streaming-availability-source.md)
+  - [0003: Tech stack](docs/decisions/0003-tech-stack.md)
+  - [0004: Database and data access](docs/decisions/0004-database-and-data-access.md)
+  - [0005: Authentication](docs/decisions/0005-authentication.md)
 
-To learn more about Next.js, take a look at the following resources:
+## Data attribution
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This product uses the TMDB API but is not endorsed or certified by TMDB.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Streaming availability data will come from JustWatch, via TMDB.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No license is granted. All rights reserved.
