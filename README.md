@@ -45,6 +45,12 @@ Then open <http://localhost:3000>.
   - [0003: Tech stack](docs/decisions/0003-tech-stack.md)
   - [0004: Database and data access](docs/decisions/0004-database-and-data-access.md)
   - [0005: Authentication](docs/decisions/0005-authentication.md)
+  - [0006: Branching strategy and environments](docs/decisions/0006-branching-and-environments.md)
+  - [0007: Release versioning](docs/decisions/0007-release-versioning.md)
+
+## Workflow
+
+Feature branches merge into `dev` (QA) through pull requests. Releases merge `dev` into `main` (production) and are tagged.
 
 ## Data attribution
 

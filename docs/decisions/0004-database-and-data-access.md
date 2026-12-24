@@ -66,7 +66,7 @@ Ruled out: PlanetScale (no free tier since April 2024), Turso (SQLite, conflicti
 **Neon operations**
 - Free plan: hitting a monthly limit suspends compute until the next month. Accepted for a portfolio project; check usage in the Neon console after launch.
 - First request after 5 minutes idle pays a cold start of a few hundred ms. Accepted.
-- Don't enable automatic per-preview Neon branches for the MVP (the 10-branch cap can block deployments). Revisit with cleanup after v0.1.0.
+- Don't enable automatic per-preview Neon branches for the MVP (the 10-branch cap can block deployments). Revisit with cleanup after the MVP release (`v2027.1.0`).
 
 **Effects on open decisions**
 - **#5 Hosting:** Neon is host-agnostic. The Vercel Marketplace integration is optional convenience, not lock-in.

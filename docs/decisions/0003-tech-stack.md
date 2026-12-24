@@ -52,7 +52,7 @@ Also ruled out:
 - Unit tests target `services` and `providers`.
 - API keys live only in server environment variables. Provider modules import `server-only`, and keys never use the `NEXT_PUBLIC_` prefix.
 - The shared cache lives in the database, because serverless instances don't share memory. MVP rate-limit handling is the DB cache plus retry with backoff on HTTP 429. A distributed rate limiter comes after the MVP.
-- For the MVP, stick to Server Components and Route Handlers. Skip advanced features (Cache Components, PPR) until after v0.1.0.
+- For the MVP, stick to Server Components and Route Handlers. Skip advanced features (Cache Components, PPR) until after the MVP release (`v2027.1.0`).
 - Start on the latest patched 16.5.x release and enable Dependabot on day one. Next.js ships frequent security releases; the Dec 15, 2026 release fixed eight high-severity issues.
 
 **Effects on open decisions**
