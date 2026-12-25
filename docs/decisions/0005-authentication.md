@@ -1,6 +1,6 @@
 # 0005: Authentication
 
-- **Status:** Accepted
+- **Status:** Accepted. Sign-in methods reduced on 2026-12-24 during MVP scope planning: GitHub OAuth and the demo account were dropped.
 - **Date:** 2026-12-24
 - **Decider:** Project owner
 
@@ -24,9 +24,13 @@ Ruled out: Auth.js / NextAuth (security-patch maintenance only; its maintainers 
 
 **Better Auth (stable 1.7.x), using the Drizzle adapter on our Neon database.**
 
-**MVP sign-in methods**
-- **GitHub OAuth**: no email sending needed.
-- **Email + password, without email verification**: demonstrates hashing and supports a seeded **demo account** so reviewers don't have to sign up.
+**Sign-in method**
+- **Email + password, without email verification.**
+
+**Dropped on 2026-12-24**
+- GitHub OAuth and a seeded demo account. Both were in the original decision, but the owner chose a smaller scope.
+
+Accounts ship together with ratings, if there's time before `v2027.1.0`. Otherwise both move to the next release.
 
 **Deferred until a verified sending domain exists (post-MVP)**
 - Email verification, password reset, magic links (Resend free tier).
@@ -42,8 +46,7 @@ Ruled out: Auth.js / NextAuth (security-patch maintenance only; its maintainers 
 **Security baseline (Better Auth defaults, kept on)**
 - Passwords hashed with scrypt; minimum length 8.
 - CSRF: origin checks against `trustedOrigins` plus Fetch Metadata checks. Never set `disableCSRFCheck` or `disableOriginCheck`.
-- OAuth uses state and PKCE.
-- `BETTER_AUTH_SECRET` (32+ characters) and the GitHub client secret live only in server environment variables.
+- `BETTER_AUTH_SECRET` (32+ characters) lives only in server environment variables.
 - Sign-in rate limiting: use database-backed storage, since in-memory limits are per serverless instance.
 
 **Implementation**
@@ -54,14 +57,17 @@ Ruled out: Auth.js / NextAuth (security-patch maintenance only; its maintainers 
 - Tests: integration tests for sign-up, sign-in, sign-out, and protected-route access.
 
 **Environments**
-- Separate GitHub OAuth apps for local, QA, and production (environments are defined in 0006). A GitHub OAuth App takes one callback URL, so the QA app uses QA's fixed URL (0009). Other branches don't deploy (0008).
+- Local, QA, and production each have their own `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` (0006, 0008).
 - `trustedOrigins` lists only the current environment's own origin; don't leave localhost in the QA or production list.
+
+**Trade-offs accepted**
+- Visitors must sign up to try signed-in features. Search and details stay open to everyone.
+- Until password reset exists, a user who forgets their password can't get back in.
 
 **Effects on open decisions**
 - **#5 Hosting** (decided in 0008: no custom domain for the MVP): a custom domain would unlock auth email (verification, reset, magic links). Decide there whether to buy one (~$10/yr, outside the free-tier rule) or stay on the host's free subdomain.
 - **#6 CI/CD** (decided in 0009): CI needs a test `BETTER_AUTH_SECRET` and a Postgres service container.
 
 **Unverified / to re-check**
-- GitHub OAuth Apps accepting only one callback URL: confirm when creating the app.
 - Exact Better Auth option name for database-backed rate-limit storage: confirm in the 1.7 docs at setup.
 - Pin the exact `better-auth` version at setup and note it in `CLAUDE.md` (1.8 is in beta).

@@ -41,7 +41,7 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 ## Hosting (0008)
 
 - Vercel Hobby, one project: `main` deploys to production, `dev` to QA. Other branches don't deploy.
-- QA and production have separate Neon projects, secrets, and GitHub OAuth apps.
+- QA and production have separate Neon projects and secrets.
 
 ## CI/CD and testing (0009)
 
@@ -53,6 +53,6 @@ Not set up yet. When adding it:
 - Schema changes must work with the previous app version: add first, remove in a later release.
 - Pages must not read the database at build time.
 
-## Undecided: do not assume
+## MVP scope
 
-MVP scope is not decided. Don't add code, config, or docs that presume a choice; ask first.
+The agreed scope and order are in `docs/project-brief.md`. Build only what the current issue asks for. GitHub sign-in and a demo account are not planned. If something isn't covered by the issue, the brief, or a decision record, ask first.

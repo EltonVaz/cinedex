@@ -6,12 +6,10 @@ A movie tracking web app for finding, rating, and saving movies to watch.
 
 ## Planned MVP
 
-- Search for movies and view details
-- User accounts
-- Movie ratings
-- Watchlist
+- Search for movies
+- View movie details
 
-The MVP scope is not final.
+If time allows before the first release: user accounts, movie ratings, a watchlist, and streaming platforms. See the [project brief](docs/project-brief.md) for the full scope.
 
 ## Tech stack
 

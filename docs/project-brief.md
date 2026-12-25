@@ -14,25 +14,46 @@ Don't assume fixed weekly hours. Use flexible-length sprints sized by scope, and
 - Dec 24 - Jan 3: repo setup, hello-world deploy, then build and deploy the MVP.
 - After Jan 3: polish and later features, no fixed deadline.
 
-## Feature ideas (to be prioritized into MVP vs. later)
-Likely MVP candidates, to be confirmed during scope planning:
-- Search for movies and view details
-- User accounts
-- Rate movies
-- Watchlist
+## MVP scope
+Agreed on 2026-12-24. The first release is `v2027.1.0`.
 
-Likely after the MVP:
-- Create lists and rankings
+Must ship, in this order:
+1. CI: lint, type-check, unit tests, build
+2. Hello-world deploy to production
+3. QA environment on `dev`
+4. Database setup, migrations, and tests against Postgres
+5. Movie search
+6. Movie details page, cached in our database
+7. TMDB attribution: footer and About page
+8. Error and empty states
+9. Mobile layout
+10. Final QA, README, and the release
+
+If there's time before the release, in this order:
+
+11. Email/password accounts
+12. Rate movies (our own ratings)
+13. "My ratings" page
+14. Watchlist
+15. Streaming platforms on the details page
+
+Accounts and ratings ship together or not at all. Anything unfinished moves to the next release.
+
+Later:
+- Popular movies on the home page
 - See ratings from popular external sources (e.g., IMDb, Rotten Tomatoes)
-- See which streaming platforms carry a movie, with a link to watch it
 - Side-by-side comparison of external ratings and community ratings
+- Reviews and a watch diary
+- Create lists and rankings
 - Filter the watchlist by my streaming services
 - Import from a Letterboxd export
+- Password reset and email verification (needs a domain)
+- End-to-end tests
 - Shared "movie night" list for groups
 - Recommendations
 - "Find tickets" link for movies in theaters: links out to a ticketing site, no in-app purchase (check the site's linking terms first)
 
-Challenge this split if the research suggests a different one. For example, if a data source makes streaming info easy, it could move up.
+Not planned: GitHub sign-in, a demo account, and showing TMDB's own user score.
 
 ## Fixed constraints
 - Everything on free tiers. Not commercial.
@@ -54,7 +75,7 @@ Real user auth, sensible schema design, third-party API integration with caching
 
 ## Process
 - Sprint 0: research and decisions, repo setup, CI, hello-world deploy, templates
-- Flexible-length sprints, one milestone each
+- One milestone for the whole MVP (`v2027.1.0`); after it, flexible-length sprints with one milestone each
 - Branching: feature branches → `dev` (QA) → `main` (production). See 0006.
 - Releases use calendar versioning, `vYEAR.RELEASE.PATCH` (see 0007). The first release (`v2027.1.0`) is the deployed MVP.
 
@@ -65,10 +86,11 @@ Real user auth, sensible schema design, third-party API integration with caching
 - [x] DB and auth chosen
 - [x] Hosting chosen
 - [x] CI/CD chosen
-- [ ] MVP scope defined
-- [ ] Backlog written
-- [ ] Sprint and release plan drafted
-- [ ] Repo and board set up
+- [x] MVP scope defined
+- [ ] Backlog written (items 1-3 are issues #8-#10)
+- [x] Release plan drafted
+- [x] Repo set up (scaffold, docs, Dependabot, branch protection)
+- [ ] GitHub Projects board, labels, and issue templates set up
 - [ ] Hello-world deploy
 
 ## Decisions made
@@ -76,7 +98,7 @@ Real user auth, sensible schema design, third-party API integration with caching
 - 0002 (2026-12-18): TMDB watch providers (JustWatch data) for streaming availability; links go to TMDB's watch page, no deep links. "Which platforms carry this movie" becomes an MVP stretch item. See `docs/decisions/0002-streaming-availability-source.md`.
 - 0003 (2026-12-18): Next.js 16 (App Router, React, TypeScript) as a single full-stack app; no BaaS as the application backend. Favors Vercel for hosting and a serverless-friendly database. See `docs/decisions/0003-tech-stack.md`.
 - 0004 (2026-12-24): Neon Postgres (free plan) with Drizzle ORM (pinned 0.45.x) and drizzle-kit SQL migrations; `pg` driver on Neon's pooled URL; local Docker Postgres and a Postgres service container in CI. See `docs/decisions/0004-database-and-data-access.md`.
-- 0005 (2026-12-24): Better Auth (1.7.x) with the Drizzle adapter; MVP sign-in is GitHub OAuth plus email/password without verification (plus a seeded demo account); database sessions. Email verification, reset, and magic links wait for a verified sending domain. See `docs/decisions/0005-authentication.md`.
+- 0005 (2026-12-24): Better Auth (1.7.x) with the Drizzle adapter; sign-in is email/password without verification; database sessions. GitHub sign-in and the demo account were dropped during scope planning. Email verification, reset, and magic links wait for a verified sending domain. See `docs/decisions/0005-authentication.md`.
 - 0006 (2026-12-24): Two long-lived branches mapped to environments: `dev` (default, QA) and `main` (production). Feature PRs squash into `dev`; release PRs merge `dev` into `main` and are tagged. No release branches for now. See `docs/decisions/0006-branching-and-environments.md`.
 - 0007 (2026-12-24): Calendar versioning for releases, `vYEAR.RELEASE.PATCH`; the MVP is `v2027.1.0`. See `docs/decisions/0007-release-versioning.md`.
 - 0008 (2026-12-24): Vercel Hobby, one project: `main` is production, `dev` is QA on a fixed preview URL; other branches don't deploy. Separate Neon projects for QA and production. No custom domain for the MVP. See `docs/decisions/0008-hosting-and-deployment.md`.
