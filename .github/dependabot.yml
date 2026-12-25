@@ -18,6 +18,9 @@ updates:
       # Node types should match the Node major version in .nvmrc.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # typescript-eslint (via eslint-config-next) requires TypeScript <6.1.0.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
     commit-message:
       prefix: "chore"
       include: "scope"
