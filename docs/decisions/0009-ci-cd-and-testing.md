@@ -103,6 +103,7 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 
 - Vitest 5 for unit tests of `services` and `providers`, and for integration tests against Postgres.
 - Importing `server-only` fails in Vitest, so the config needs an alias to the package's empty module.
+- `passWithNoTests` is on until the first service test is added, then removed.
 - Keep logic in `services`, where it can be tested. Check pages by hand in QA before each release.
 
 **Tooling**

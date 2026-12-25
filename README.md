@@ -19,7 +19,8 @@ If time allows before the first release: user accounts, movie ratings, a watchli
 - Drizzle ORM (chosen, not yet added)
 - Better Auth (chosen, not yet added)
 - Vercel (chosen, not yet set up)
-- GitHub Actions and Vitest (chosen, not yet set up)
+- GitHub Actions (pull request checks; deployment not yet set up)
+- Vitest (unit tests)
 
 ## Getting started
 
@@ -32,6 +33,17 @@ npm run dev
 ```
 
 Then open <http://localhost:3000>.
+
+Other commands:
+
+```bash
+npm run lint       # ESLint
+npm run typecheck  # generate route types, then type-check
+npm test           # unit tests
+npm run build      # production build
+```
+
+Pull requests into `dev` and `main` run all four in GitHub Actions.
 
 [.env.example](.env.example) lists the variables needed by upcoming features.
 

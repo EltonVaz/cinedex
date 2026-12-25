@@ -11,6 +11,8 @@ Movie tracking app. Context: `docs/project-brief.md`. Decisions: `docs/decisions
 - `npm run dev`: start the dev server
 - `npm run build`: production build
 - `npm run lint`: ESLint
+- `npm run typecheck`: generate Next.js route types, then type-check
+- `npm test`: unit tests (Vitest)
 
 ## Architecture (0003)
 
@@ -33,7 +35,7 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 - Branches (0006): `dev` is the default branch (QA); `main` is production.
 - One issue per branch, created from `dev`; PRs into `dev`, squash-merged. Never commit directly to `dev` or `main`.
 - Only release PRs from `dev` and hotfixes go into `main`, using a merge commit.
-- Use Conventional Commits.
+- Use Conventional Commits, one line only; details go in the PR description. Don't add `Co-Authored-By` lines.
 - Releases are tagged on `main` as `vYEAR.RELEASE.PATCH` (0007). `package.json` stays at `0.0.0` until the first release.
 - Never commit `.env` files. Only `.env.example` is tracked, and it holds no values.
 - Never run `git commit` or `git push`. Leave changes in the working tree, then list the changed files and suggest a commit message. The owner commits and pushes.
@@ -45,10 +47,16 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 
 ## CI/CD and testing (0009)
 
-Not set up yet. When adding it:
+Set up:
+
+- `.github/workflows/ci.yml` runs two jobs on PRs into `dev` and `main`: `checks` (lint, type-check, unit tests) and `build`. Don't add path filters or rename the jobs.
+- Vitest for unit tests. `server-only` is aliased to an empty module in `vitest.config.mts`.
+- Remove `passWithNoTests` from `vitest.config.mts` when adding the first service test.
+
+Not set up yet: deployment, migrations, and integration tests. When adding them:
 
 - GitHub Actions runs checks, builds, applies migrations, then deploys with the Vercel CLI. Vercel's Git deployments are off.
-- Vitest for unit and integration tests. No end-to-end tests before the MVP release.
+- Vitest for integration tests too. No end-to-end tests before the MVP release.
 - Generate migrations with `drizzle-kit generate`; apply them with the migration script, not `drizzle-kit migrate`.
 - Schema changes must work with the previous app version: add first, remove in a later release.
 - Pages must not read the database at build time.
