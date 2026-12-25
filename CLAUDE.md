@@ -36,7 +36,13 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 - Use Conventional Commits.
 - Releases are tagged on `main` as `vYEAR.RELEASE.PATCH` (0007). `package.json` stays at `0.0.0` until the first release.
 - Never commit `.env` files. Only `.env.example` is tracked, and it holds no values.
+- Never run `git commit` or `git push`. Leave changes in the working tree, then list the changed files and suggest a commit message. The owner commits and pushes.
+
+## Hosting (0008)
+
+- Vercel Hobby, one project: `main` deploys to production, `dev` to QA. Other branches don't deploy.
+- QA and production have separate Neon projects, secrets, and GitHub OAuth apps.
 
 ## Undecided: do not assume
 
-Hosting, CI/CD, and MVP scope are not decided. Don't add code, config, or docs that presume a choice; ask first.
+CI/CD and MVP scope are not decided. Don't add code, config, or docs that presume a choice; ask first.

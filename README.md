@@ -20,7 +20,8 @@ The MVP scope is not final.
 - Neon Postgres (chosen, not yet added)
 - Drizzle ORM (chosen, not yet added)
 - Better Auth (chosen, not yet added)
-- Hosting and CI/CD: to be decided
+- Vercel (chosen, not yet set up)
+- CI/CD: to be decided
 
 ## Getting started
 
@@ -47,6 +48,7 @@ Then open <http://localhost:3000>.
   - [0005: Authentication](docs/decisions/0005-authentication.md)
   - [0006: Branching strategy and environments](docs/decisions/0006-branching-and-environments.md)
   - [0007: Release versioning](docs/decisions/0007-release-versioning.md)
+  - [0008: Hosting and deployment](docs/decisions/0008-hosting-and-deployment.md)
 
 ## Workflow
 

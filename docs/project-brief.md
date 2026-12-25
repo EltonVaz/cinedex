@@ -46,7 +46,7 @@ Challenge this split if the research suggests a different one. For example, if a
 2. ~~Tech stack~~: decided in 0003.
 3. ~~Database~~: decided in 0004.
 4. ~~Authentication~~: decided in 0005.
-5. Hosting and deployment for frontend, backend, and database. Must support separate QA and production environments (see 0006). Also decide whether to buy a custom domain (would unlock auth email; see 0005).
+5. ~~Hosting and deployment~~: decided in 0008.
 6. CI/CD and testing approach (GitHub-based).
 
 ## What this project should demonstrate
@@ -63,7 +63,8 @@ Real user auth, sensible schema design, third-party API integration with caching
 - [x] Data sources researched and chosen
 - [x] Framework stack chosen (frontend, backend, BaaS)
 - [x] DB and auth chosen
-- [ ] Hosting and CI/CD chosen
+- [x] Hosting chosen
+- [ ] CI/CD chosen
 - [ ] MVP scope defined
 - [ ] Backlog written
 - [ ] Sprint and release plan drafted
@@ -78,3 +79,4 @@ Real user auth, sensible schema design, third-party API integration with caching
 - 0005 (2026-12-24): Better Auth (1.7.x) with the Drizzle adapter; MVP sign-in is GitHub OAuth plus email/password without verification (plus a seeded demo account); database sessions. Email verification, reset, and magic links wait for a verified sending domain. See `docs/decisions/0005-authentication.md`.
 - 0006 (2026-12-24): Two long-lived branches mapped to environments: `dev` (default, QA) and `main` (production). Feature PRs squash into `dev`; release PRs merge `dev` into `main` and are tagged. No release branches for now. See `docs/decisions/0006-branching-and-environments.md`.
 - 0007 (2026-12-24): Calendar versioning for releases, `vYEAR.RELEASE.PATCH`; the MVP is `v2027.1.0`. See `docs/decisions/0007-release-versioning.md`.
+- 0008 (2026-12-24): Vercel Hobby, one project: `main` is production, `dev` is QA on a fixed preview URL; other branches don't deploy. Separate Neon projects for QA and production. No custom domain for the MVP. See `docs/decisions/0008-hosting-and-deployment.md`.
