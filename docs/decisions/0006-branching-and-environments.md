@@ -52,7 +52,7 @@ Release branches are not used for now. Add them if we need to test one version w
 - If time gets tight, production ships first and QA follows.
 
 **Effects on open decisions**
-- **#5 Hosting:** must support a stable QA URL for `dev` alongside production, on a free tier.
+- **#5 Hosting** (decided in 0008: Vercel Hobby): must support a stable QA URL for `dev` alongside production, on a free tier.
 - **#6 CI/CD:** checks run on PRs into `dev` and `main`; each environment needs its own migration step.
 
 **Trade-offs accepted**
@@ -60,5 +60,5 @@ Release branches are not used for now. Add them if we need to test one version w
 - GitHub doesn't enforce that PRs into `main` come only from `dev` or a hotfix branch. That is a convention until CI can check it.
 
 **Unverified / to re-check**
-- Which hosts offer a stable QA URL on their free tier (#5).
-- Whether the QA database should be a separate Neon project or a Neon branch. 0004 notes that the Free plan archives idle non-default branches.
+- Resolved in 0008: Vercel Hobby gives `dev` a stable QA URL.
+- Resolved in 0008: QA uses a separate Neon project, not a Neon branch.

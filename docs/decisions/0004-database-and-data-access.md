@@ -69,10 +69,10 @@ Ruled out: PlanetScale (no free tier since April 2024), Turso (SQLite, conflicti
 - Don't enable automatic per-preview Neon branches for the MVP (the 10-branch cap can block deployments). Revisit with cleanup after the MVP release (`v2027.1.0`).
 
 **Effects on open decisions**
-- **#5 Hosting:** Neon is host-agnostic. The Vercel Marketplace integration is optional convenience, not lock-in.
+- **#5 Hosting** (decided in 0008: Vercel Hobby, with separate Neon projects for QA and production): Neon is host-agnostic. The Vercel Marketplace integration is optional convenience, not lock-in.
 - **#6 CI/CD:** CI uses a Postgres service container; production migrations need a defined step.
 
 **Unverified / to re-check**
-- Neon's own pages disagree on Free storage per project (1 GB vs 0.5 GB). Check the console at signup.
-- Confirm that the default (production) branch is exempt from Free-plan branch archiving.
+- Resolved 2026-12-24: Free storage is 1 GB per project, raised from 0.5 GB.
+- Resolved 2026-12-24: Neon's docs list no archiving exemption for the default branch. See the trade-offs in 0008.
 - Record the exact pinned versions of `drizzle-orm` and `drizzle-kit` at setup, and put them in `CLAUDE.md` so Claude Code doesn't mix 0.x and 1.0 APIs.
