@@ -23,7 +23,7 @@ Auth is decided separately in 0005, but it shares this database.
 
 | Option | Free tier | At the limit | Inactivity | Main downside |
 |---|---|---|---|---|
-| **A. Neon** | Per project: 100 CU-hours/month, ~1 GB storage, 10 branches | Compute suspends until next month; no billing | No pause; scales to zero after 5 min, wakes in a few hundred ms | Cold-start latency; Free archives idle non-default branches; 10-branch cap |
+| **A. Neon** | Per project: 100 CU-hours/month, ~1 GB storage, 10 branches | Compute suspends until next month; no billing | No pause; scales to zero after 5 min, wakes in a few hundred ms | Cold-start latency; Free archives idle branches; 10-branch cap |
 | B. Supabase | 500 MB DB, 2 active projects | Upgrade needed | Pauses after 7 days of low activity | Needs a keep-alive cron to keep the portfolio link alive |
 | C. Prisma Postgres | 200k operations/month, 2 GB | Stops accepting queries until the month resets | Scales to zero | A traffic burst can take the site down; docs inconsistent on limits |
 

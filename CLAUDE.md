@@ -36,6 +36,7 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 - Use Conventional Commits.
 - Releases are tagged on `main` as `vYEAR.RELEASE.PATCH` (0007). `package.json` stays at `0.0.0` until the first release.
 - Never commit `.env` files. Only `.env.example` is tracked, and it holds no values.
+- Never run `git commit` or `git push`. Leave changes in the working tree, then list the changed files and suggest a commit message. The owner commits and pushes.
 
 ## Hosting (0008)
 
