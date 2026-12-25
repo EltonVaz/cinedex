@@ -1,6 +1,6 @@
 # 0008: Hosting and deployment
 
-- **Status:** Accepted
+- **Status:** Accepted. Deployment method changed by 0009: GitHub Actions deploys instead of Vercel's Git integration.
 - **Date:** 2026-12-24
 - **Decider:** Project owner
 
@@ -32,7 +32,7 @@ Limits checked on 2026-12-24.
 | Environment | Branch | URL | Database |
 |---|---|---|---|
 | Production | `main` | `<project>.vercel.app` | Neon project for production |
-| QA | `dev` | `<project>-git-dev-<scope>.vercel.app` | Neon project for QA |
+| QA | `dev` | A fixed `*.vercel.app` address assigned to `dev` (0009) | Neon project for QA |
 | Local | any | `http://localhost:3000` | Postgres in Docker |
 
 - Feature and Dependabot branches don't deploy during the MVP.
@@ -43,26 +43,12 @@ Limits checked on 2026-12-24.
 **Vercel setup**
 - Set the production branch to `main`. A new project's first deployment is always a production deployment and uses the Production variables, whichever branch it comes from.
 - Put production secrets in the Production environment. Add QA secrets as Preview variables limited to the `dev` branch.
-- Each environment gets its own `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, and GitHub OAuth credentials.
-- Limit deployments to the two long-lived branches in `vercel.json`:
-
-  ```json
-  {
-    "$schema": "https://openapi.vercel.sh/vercel.json",
-    "git": {
-      "deploymentEnabled": {
-        "**": false,
-        "main": true,
-        "dev": true
-      }
-    }
-  }
-  ```
-
+- Each environment gets its own `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `TMDB_API_READ_ACCESS_TOKEN`, and GitHub OAuth credentials.
+- Turn off Vercel's automatic Git deployments in `vercel.json`. GitHub Actions deploys `main` and `dev` (0009).
 - Keep Vercel's default protection on, so QA requires a Vercel login. Production stays public.
 
 **Auth**
-- The production and QA GitHub OAuth apps use the URLs above for their callbacks. Renaming the Vercel project changes the QA URL, so update the callback and `BETTER_AUTH_URL` if that happens.
+- The production and QA GitHub OAuth apps use the URLs above for their callbacks. If either URL changes, update that environment's callback and `BETTER_AUTH_URL`.
 
 **Database**
 - Two Neon projects keep QA from using production's compute and storage allowance.
@@ -72,7 +58,7 @@ Limits checked on 2026-12-24.
 - Adding a domain later means updating the production OAuth callback, `BETTER_AUTH_URL`, and `trustedOrigins`.
 
 **Effects on open decisions**
-- **#6 CI/CD:** Vercel builds and deploys from Git; GitHub Actions runs the checks. Still to decide: how migrations run for each environment. Automated tests against QA would need Vercel's protection bypass.
+- **#6 CI/CD** (decided in 0009): GitHub Actions runs the checks, migrations, and deployments. Automated tests against QA would need Vercel's protection bypass.
 
 **Trade-offs accepted**
 - No per-PR preview deployments. PRs rely on CI and local testing until they reach QA.
@@ -83,6 +69,5 @@ Limits checked on 2026-12-24.
 
 **Unverified / to re-check**
 - Vercel's terms don't specifically address portfolios used for job applications. This looks like personal, non-commercial use.
-- Confirm that the `**` pattern blocks branch names containing a slash (e.g., `feat/search`) when `vercel.json` is added.
-- Whether a shorter `*.vercel.app` name can be assigned to `dev`. The generated branch URL works either way.
+- Whether a `*.vercel.app` name can be assigned to `dev` on Hobby. See 0009 for the fallback.
 - Current domain prices, if we revisit buying one.

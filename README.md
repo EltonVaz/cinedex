@@ -21,7 +21,7 @@ The MVP scope is not final.
 - Drizzle ORM (chosen, not yet added)
 - Better Auth (chosen, not yet added)
 - Vercel (chosen, not yet set up)
-- CI/CD: to be decided
+- GitHub Actions and Vitest (chosen, not yet set up)
 
 ## Getting started
 
@@ -49,6 +49,7 @@ Then open <http://localhost:3000>.
   - [0006: Branching strategy and environments](docs/decisions/0006-branching-and-environments.md)
   - [0007: Release versioning](docs/decisions/0007-release-versioning.md)
   - [0008: Hosting and deployment](docs/decisions/0008-hosting-and-deployment.md)
+  - [0009: CI/CD and testing](docs/decisions/0009-ci-cd-and-testing.md)
 
 ## Workflow
 

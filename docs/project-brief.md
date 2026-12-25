@@ -47,7 +47,7 @@ Challenge this split if the research suggests a different one. For example, if a
 3. ~~Database~~: decided in 0004.
 4. ~~Authentication~~: decided in 0005.
 5. ~~Hosting and deployment~~: decided in 0008.
-6. CI/CD and testing approach (GitHub-based).
+6. ~~CI/CD and testing~~: decided in 0009.
 
 ## What this project should demonstrate
 Real user auth, sensible schema design, third-party API integration with caching and rate-limit handling, tests, CI, live deployment, clear README and decision records, and a visible process (issues, PRs, releases).
@@ -64,7 +64,7 @@ Real user auth, sensible schema design, third-party API integration with caching
 - [x] Framework stack chosen (frontend, backend, BaaS)
 - [x] DB and auth chosen
 - [x] Hosting chosen
-- [ ] CI/CD chosen
+- [x] CI/CD chosen
 - [ ] MVP scope defined
 - [ ] Backlog written
 - [ ] Sprint and release plan drafted
@@ -80,3 +80,4 @@ Real user auth, sensible schema design, third-party API integration with caching
 - 0006 (2026-12-24): Two long-lived branches mapped to environments: `dev` (default, QA) and `main` (production). Feature PRs squash into `dev`; release PRs merge `dev` into `main` and are tagged. No release branches for now. See `docs/decisions/0006-branching-and-environments.md`.
 - 0007 (2026-12-24): Calendar versioning for releases, `vYEAR.RELEASE.PATCH`; the MVP is `v2027.1.0`. See `docs/decisions/0007-release-versioning.md`.
 - 0008 (2026-12-24): Vercel Hobby, one project: `main` is production, `dev` is QA on a fixed preview URL; other branches don't deploy. Separate Neon projects for QA and production. No custom domain for the MVP. See `docs/decisions/0008-hosting-and-deployment.md`.
+- 0009 (2026-12-24): GitHub Actions runs checks, then migrations, then deploys to Vercel with the CLI; Vercel's Git deployments are off. Vitest for unit and integration tests; end-to-end tests come after the MVP. See `docs/decisions/0009-ci-cd-and-testing.md`.
