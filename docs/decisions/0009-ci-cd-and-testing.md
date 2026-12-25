@@ -114,7 +114,7 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 
 **Scope**
 
-- For the MVP: the three checks, the deployment workflow, the migration script, and tests for services and auth.
+- For the MVP: the three checks, the deployment workflow, the migration script, and tests for services. Auth tests ship with accounts, if they make the release (0005).
 - Later: one Playwright test against a local build in CI, coverage reports, per-PR previews, a manual approval before production, a separate database role for the app that can't change tables, and a check that only `dev` or hotfix branches target `main`.
 
 **Trade-offs accepted**

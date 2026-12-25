@@ -53,7 +53,9 @@ Later:
 - Recommendations
 - "Find tickets" link for movies in theaters: links out to a ticketing site, no in-app purchase (check the site's linking terms first)
 
-Not planned: GitHub sign-in, a demo account, and showing TMDB's own user score.
+Not planned: GitHub sign-in and a demo account.
+
+TMDB's own user score isn't shown in the MVP. It stays the fallback for external ratings later (0001).
 
 ## Fixed constraints
 - Everything on free tiers. Not commercial.
