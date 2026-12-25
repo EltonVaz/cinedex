@@ -43,7 +43,7 @@ Limits checked on 2026-12-24.
 **Vercel setup**
 - Set the production branch to `main`. A new project's first deployment is always a production deployment and uses the Production variables, whichever branch it comes from.
 - Put production secrets in the Production environment. Add QA secrets as Preview variables limited to the `dev` branch.
-- Each environment gets its own `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, and GitHub OAuth credentials.
+- Each environment gets its own `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `TMDB_API_READ_ACCESS_TOKEN`, and GitHub OAuth credentials.
 - Turn off Vercel's automatic Git deployments in `vercel.json`. GitHub Actions deploys `main` and `dev` (0009).
 - Keep Vercel's default protection on, so QA requires a Vercel login. Production stays public.
 

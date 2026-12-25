@@ -18,7 +18,7 @@
 
 | Option | Migrates before go-live? | Secrets | Main downside |
 |---|---|---|---|
-| A. Vercel's build command runs migrations | Yes | Vercel only | The running app can read the credential that changes tables |
+| A. Vercel's build command runs migrations | Yes | Vercel only | Deploys on merge without waiting for checks on the merged commit |
 | B. GitHub Actions migrates while Vercel deploys from Git | No, they race | GitHub and Vercel | Vercel's Deployment Checks can hold production, but not QA |
 | **C. GitHub Actions migrates, then deploys with the Vercel CLI** | Yes | GitHub and Vercel | A pipeline and a Vercel token to maintain |
 
@@ -36,7 +36,7 @@
 
 **Vitest for unit and integration tests. End-to-end tests wait until after the MVP.**
 
-A was simpler and gives the same migration order. C was chosen because it deploys only after checks pass on the merged commit, keeps the migration credential out of the app, and shows the whole release in one place.
+A was simpler and gives the same migration order. C was chosen because it deploys only after checks pass on the merged commit and shows the whole release in one place.
 
 ## Consequences
 
@@ -115,12 +115,14 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 **Scope**
 
 - For the MVP: the three checks, the deployment workflow, the migration script, and tests for services and auth.
-- Later: one Playwright test against a local build in CI, coverage reports, per-PR previews, a manual approval before production, and a check that only `dev` or hotfix branches target `main`.
+- Later: one Playwright test against a local build in CI, coverage reports, per-PR previews, a manual approval before production, a separate database role for the app that can't change tables, and a check that only `dev` or hotfix branches target `main`.
 
 **Trade-offs accepted**
 
 - More setup before the MVP than option A, and a pipeline to maintain.
 - A Vercel token stored in GitHub must be replaced before it expires.
+- QA and production share one Vercel project, so the token in `qa` can also deploy to production. The separate GitHub environments isolate the database credentials, not Vercel access.
+- For the MVP, the app and migrations use the same database role, so the app's own credential can also change tables.
 - Vercel's system variables, such as `VERCEL_URL`, aren't available during the build.
 
 **Unverified / to re-check**
