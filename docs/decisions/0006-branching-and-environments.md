@@ -48,7 +48,7 @@ Release branches are not used for now. Add them if we need to test one version w
 - `main` allows merge commits only. `dev` allows squash merges, plus merge commits for hotfix back-merges.
 
 **Environments**
-- QA and production each get their own database, secrets (including `BETTER_AUTH_SECRET`), and GitHub OAuth app.
+- QA and production each get their own database and secrets (including `BETTER_AUTH_SECRET`).
 - If time gets tight, production ships first and QA follows.
 
 **Effects on open decisions**

@@ -43,19 +43,19 @@ Limits checked on 2026-12-24.
 **Vercel setup**
 - Set the production branch to `main`. A new project's first deployment is always a production deployment and uses the Production variables, whichever branch it comes from.
 - Put production secrets in the Production environment. Add QA secrets as Preview variables limited to the `dev` branch.
-- Each environment gets its own `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `TMDB_API_READ_ACCESS_TOKEN`, and GitHub OAuth credentials.
+- Each environment gets its own `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, and `TMDB_API_READ_ACCESS_TOKEN`.
 - Turn off Vercel's automatic Git deployments in `vercel.json`. GitHub Actions deploys `main` and `dev` (0009).
 - Keep Vercel's default protection on, so QA requires a Vercel login. Production stays public.
 
 **Auth**
-- The production and QA GitHub OAuth apps use the URLs above for their callbacks. If either URL changes, update that environment's callback and `BETTER_AUTH_URL`.
+- If either URL above changes, update that environment's `BETTER_AUTH_URL`.
 
 **Database**
 - Two Neon projects keep QA from using production's compute and storage allowance.
 
 **Custom domain**
 - Auth email (verification, reset, magic links) stays deferred (0005).
-- Adding a domain later means updating the production OAuth callback, `BETTER_AUTH_URL`, and `trustedOrigins`.
+- Adding a domain later means updating production's `BETTER_AUTH_URL` and `trustedOrigins`.
 
 **Effects on open decisions**
 - **#6 CI/CD** (decided in 0009): GitHub Actions runs the checks, migrations, and deployments. Automated tests against QA would need Vercel's protection bypass.
