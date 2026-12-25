@@ -59,7 +59,7 @@ Also ruled out:
 - **#3 Database:** must work from serverless functions, through connection pooling or an HTTP driver.
 - **#4 Auth:** needs a Next.js App Router integration. Decide it together with the database, since most auth libraries store users and sessions there.
 - **#5 Hosting** (decided in 0008: Vercel Hobby): favors Vercel Hobby, but we're not locked in. Hobby is first-party, allows personal non-commercial use, includes 1M function invocations a month per the docs, and pauses instead of billing when limits are exceeded.
-- **#6 CI/CD:** GitHub Actions for lint, type-check, and tests, plus per-PR preview deployments if the host supports them. Per-PR preview deployments are off for the MVP (0008).
+- **#6 CI/CD** (decided in 0009): GitHub Actions for lint, type-check, tests, migrations, and deployments. Per-PR preview deployments are off for the MVP (0008).
 
 **Trade-offs accepted**
 - Next.js has a steep learning curve. We mitigate it by keeping to simple patterns for the MVP.

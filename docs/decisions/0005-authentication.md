@@ -54,12 +54,12 @@ Ruled out: Auth.js / NextAuth (security-patch maintenance only; its maintainers 
 - Tests: integration tests for sign-up, sign-in, sign-out, and protected-route access.
 
 **Environments**
-- Separate GitHub OAuth apps for local, QA, and production (environments are defined in 0006). A GitHub OAuth App takes one callback URL, so the QA app uses the fixed `dev` branch URL. Other branches don't deploy (0008).
+- Separate GitHub OAuth apps for local, QA, and production (environments are defined in 0006). A GitHub OAuth App takes one callback URL, so the QA app uses QA's fixed URL (0009). Other branches don't deploy (0008).
 - `trustedOrigins` lists only the current environment's own origin; don't leave localhost in the QA or production list.
 
 **Effects on open decisions**
 - **#5 Hosting** (decided in 0008: no custom domain for the MVP): a custom domain would unlock auth email (verification, reset, magic links). Decide there whether to buy one (~$10/yr, outside the free-tier rule) or stay on the host's free subdomain.
-- **#6 CI/CD:** CI needs a test `BETTER_AUTH_SECRET` and a Postgres service container.
+- **#6 CI/CD** (decided in 0009): CI needs a test `BETTER_AUTH_SECRET` and a Postgres service container.
 
 **Unverified / to re-check**
 - GitHub OAuth Apps accepting only one callback URL: confirm when creating the app.

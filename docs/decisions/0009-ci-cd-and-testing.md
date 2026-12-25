@@ -1,0 +1,131 @@
+# 0009: CI/CD and testing
+
+- **Status:** Accepted
+- **Date:** 2026-12-24
+- **Decider:** Project owner
+
+## Context
+
+`dev` deploys to QA and `main` to production (0006), hosted on Vercel Hobby with a separate Neon project for each environment (0008). We need automated checks on pull requests, a test setup, and a safe way to run database migrations. Requirements:
+
+- Free tiers only.
+- Migrations finish before the new code goes live, and a failed migration stops the deployment.
+- Small enough to set up alongside the MVP, due Jan 3, 2027.
+
+## Options considered
+
+**Migrations and deployment**
+
+| Option | Migrates before go-live? | Secrets | Main downside |
+|---|---|---|---|
+| A. Vercel's build command runs migrations | Yes | Vercel only | The running app can read the credential that changes tables |
+| B. GitHub Actions migrates while Vercel deploys from Git | No, they race | GitHub and Vercel | Vercel's Deployment Checks can hold production, but not QA |
+| **C. GitHub Actions migrates, then deploys with the Vercel CLI** | Yes | GitHub and Vercel | A pipeline and a Vercel token to maintain |
+
+**End-to-end tests**
+
+| Option | Main downside |
+|---|---|
+| **After the MVP** | Async Server Components have no automated tests at first, because Vitest doesn't support them |
+| One Playwright test in the MVP | Takes time from features before Jan 3 |
+| Playwright against QA | Needs Vercel's protection bypass, and only finds problems after merging |
+
+## Decision
+
+**Option C: GitHub Actions runs the checks, applies migrations, and deploys with the Vercel CLI. Vercel's automatic Git deployments are turned off.** This changes how 0008 deploys, not where.
+
+**Vitest for unit and integration tests. End-to-end tests wait until after the MVP.**
+
+A was simpler and gives the same migration order. C was chosen because it deploys only after checks pass on the merged commit, keeps the migration credential out of the app, and shows the whole release in one place.
+
+## Consequences
+
+**Pull request checks**
+
+The same checks run on PRs into `dev` and `main`, and all are required to merge:
+
+| Job | Runs | Added |
+|---|---|---|
+| `checks` | Lint, type-check, unit tests | First |
+| `build` | `next build`, with no database or secrets | First |
+| `integration` | Migrations and integration tests on a Postgres service container, plus a check that schema changes have a committed migration | With the first schema PR |
+
+- Make a check required only after its job exists, or it blocks every PR.
+- Don't use path filters on these workflows. A skipped required workflow also blocks the PR.
+- Don't require branches to be up to date. Release merge commits exist only on `main`, so the rule would block the next release PR.
+
+**Deployment**
+
+A push to `dev` or `main` runs these steps in order, stopping at the first failure:
+
+1. Run the same checks on the merged commit.
+2. Pull the environment's settings and build with the Vercel CLI.
+3. Apply migrations to that environment's database.
+4. Deploy the finished build.
+
+- Turn off Git deployments in `vercel.json`:
+
+  ```json
+  {
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "git": {
+      "deploymentEnabled": false
+    }
+  }
+  ```
+
+- Run one deployment at a time per environment, and never cancel one in progress.
+- QA deployments pass the branch name to the CLI (`--git-branch` when pulling, `githubCommitRef` metadata when deploying) so `dev`'s variables and domain apply.
+- Give QA a fixed `*.vercel.app` address by assigning a project domain to the `dev` branch.
+- Deploy `main` first. A new Vercel project's first deployment is always production.
+
+**Migrations**
+
+- `drizzle-kit generate` creates the SQL files. A short script using Drizzle's built-in migrator applies them everywhere: locally, in CI, and in both environments. In our test, `drizzle-kit migrate` failed without printing a reason; the script shows the failing SQL.
+- Migrations use Neon's direct connection (`DATABASE_URL_UNPOOLED`). The app keeps using the pooled one.
+- If a migration fails, all pending migrations roll back, nothing deploys, and the old version stays live. Fix it through a new PR.
+- The old code runs briefly on the new schema, and stays on it if the deploy step fails. Schema changes must therefore work with the previous version: add first, remove in a later release.
+- Rolling back a deployment doesn't undo its migrations.
+- Pages must not read the database at build time, because the build runs before migrations.
+
+**Secrets**
+
+| Where | What |
+|---|---|
+| GitHub environment `qa` (only `dev` can use it) | QA `DATABASE_URL_UNPOOLED`, `VERCEL_TOKEN` |
+| GitHub environment `production` (only `main` can use it) | Production `DATABASE_URL_UNPOOLED`, `VERCEL_TOKEN` |
+| Vercel | The app's runtime secrets, as listed in 0008 |
+
+- Limit the Vercel token to this project and give it an expiry date.
+- Pull request workflows use no real secrets, only test values.
+
+**Tests**
+
+- Vitest 5 for unit tests of `services` and `providers`, and for integration tests against Postgres.
+- Importing `server-only` fails in Vitest, so the config needs an alias to the package's empty module.
+- Keep logic in `services`, where it can be tested. Check pages by hand in QA before each release.
+
+**Tooling**
+
+- Pin TypeScript to `~6.0.3`. The linter requires a version below 6.1.
+- Stay on ESLint 10. Version 9 is no longer supported. The install warnings come from plugins that don't list version 10 yet.
+- The type-check script is `next typegen && tsc --noEmit`. Plain `tsc` fails on a fresh checkout.
+- Keep Google Fonts. The build needs network access, which GitHub's runners have. Self-host the fonts if downloads make builds unreliable.
+
+**Scope**
+
+- For the MVP: the three checks, the deployment workflow, the migration script, and tests for services and auth.
+- Later: one Playwright test against a local build in CI, coverage reports, per-PR previews, a manual approval before production, and a check that only `dev` or hotfix branches target `main`.
+
+**Trade-offs accepted**
+
+- More setup before the MVP than option A, and a pipeline to maintain.
+- A Vercel token stored in GitHub must be replaced before it expires.
+- Vercel's system variables, such as `VERCEL_URL`, aren't available during the build.
+
+**Unverified / to re-check**
+
+- The full pipeline against Vercel and Neon. Migration failure and rollback were tested only on local Postgres 16.
+- Vercel secrets can't be read back after saving. Confirm the build works without their values.
+- Whether Hobby blocks CLI deployments when the latest commit's author is Dependabot. Vercel documents an author check for private repositories; one third-party report describes it for CLI deployments too.
+- That a second `*.vercel.app` domain can be assigned to `dev` on Hobby. If not, set the address with `vercel alias` after each QA deployment.

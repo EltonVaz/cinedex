@@ -43,6 +43,16 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 - Vercel Hobby, one project: `main` deploys to production, `dev` to QA. Other branches don't deploy.
 - QA and production have separate Neon projects, secrets, and GitHub OAuth apps.
 
+## CI/CD and testing (0009)
+
+Not set up yet. When adding it:
+
+- GitHub Actions runs checks, builds, applies migrations, then deploys with the Vercel CLI. Vercel's Git deployments are off.
+- Vitest for unit and integration tests. No end-to-end tests before the MVP release.
+- Generate migrations with `drizzle-kit generate`; apply them with the migration script, not `drizzle-kit migrate`.
+- Schema changes must work with the previous app version: add first, remove in a later release.
+- Pages must not read the database at build time.
+
 ## Undecided: do not assume
 
-CI/CD and MVP scope are not decided. Don't add code, config, or docs that presume a choice; ask first.
+MVP scope is not decided. Don't add code, config, or docs that presume a choice; ask first.

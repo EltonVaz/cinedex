@@ -36,7 +36,7 @@ Release branches are not used for now. Add them if we need to test one version w
 **Releases**
 1. Test the release candidate in QA.
 2. Update the version and changelog through a PR into `dev`.
-3. Open a release PR from `dev` to `main` and merge it with a merge commit. Don't squash it: squashing between long-lived branches causes repeated conflicts.
+3. Open a release PR from `dev` to `main` and merge it with a merge commit. Don't squash it: squashing between long-lived branches causes repeated conflicts. Merging deploys to production (0009).
 4. Tag the merge commit on `main` (e.g., `v2027.1.0`; format in 0007) and publish a GitHub Release.
 
 **Production hotfixes**
@@ -53,7 +53,7 @@ Release branches are not used for now. Add them if we need to test one version w
 
 **Effects on open decisions**
 - **#5 Hosting** (decided in 0008: Vercel Hobby): must support a stable QA URL for `dev` alongside production, on a free tier.
-- **#6 CI/CD:** checks run on PRs into `dev` and `main`; each environment needs its own migration step.
+- **#6 CI/CD** (decided in 0009): checks run on PRs into `dev` and `main`; each environment needs its own migration step.
 
 **Trade-offs accepted**
 - Visitors see `dev` first on GitHub, which can be ahead of production.
