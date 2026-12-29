@@ -1,6 +1,6 @@
 # 0009: CI/CD and testing
 
-- **Status:** Accepted
+- **Status:** Accepted. Updated 2026-12-29: deployments wait for manual approval.
 - **Date:** 2026-12-24
 - **Decider:** Project owner
 
@@ -59,22 +59,28 @@ The same checks run on PRs into `dev` and `main`, and all are required to merge:
 A push to `dev` or `main` runs these steps in order, stopping at the first failure:
 
 1. Run the same checks on the merged commit.
-2. Pull the environment's settings and build with the Vercel CLI.
-3. Apply migrations to that environment's database.
-4. Deploy the finished build.
+2. Wait for the owner to approve the deployment in GitHub.
+3. Pull the environment's settings and build with the Vercel CLI.
+4. Apply migrations to that environment's database.
+5. Deploy the finished build.
 
-- Turn off Git deployments in `vercel.json`:
+- Both environments require approval, so nothing goes live only because of a merge. It uses GitHub's required reviewers setting, which is free for public repositories. The owner is the reviewer, so leave "Prevent self-review" off.
+- Reject a waiting deployment that isn't wanted. Until it is approved or rejected, newer ones for that environment wait behind it.
+- The checks run through a reusable workflow: the deploy workflow calls `ci.yml`. The app therefore builds twice per deploy, once in the checks and once with the Vercel CLI.
+- Turn off Git deployments in `vercel.json`, and set the install command to `npm ci`. Vercel's default, `npm install`, rewrites `package-lock.json`:
 
   ```json
   {
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "git": {
       "deploymentEnabled": false
-    }
+    },
+    "installCommand": "npm ci"
   }
   ```
 
-- Run one deployment at a time per environment, and never cancel one in progress.
+- Run one deployment at a time per environment, and never cancel one in progress. GitHub keeps only one run waiting, so a newer push replaces an older waiting run.
+- Pin the Vercel CLI version in the workflow and bump it by hand. Dependabot doesn't track it.
 - QA deployments pass the branch name to the CLI (`--git-branch` when pulling, `githubCommitRef` metadata when deploying) so `dev`'s variables and domain apply.
 - Give QA a fixed `*.vercel.app` address by assigning a project domain to the `dev` branch.
 - Deploy `main` first. A new Vercel project's first deployment is always production.
@@ -92,10 +98,11 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 
 | Where | What |
 |---|---|
-| GitHub environment `qa` (only `dev` can use it) | QA `DATABASE_URL_UNPOOLED`, `VERCEL_TOKEN` |
-| GitHub environment `production` (only `main` can use it) | Production `DATABASE_URL_UNPOOLED`, `VERCEL_TOKEN` |
+| GitHub environment `QA` (only `dev` can use it) | QA `DATABASE_URL_UNPOOLED`, `VERCEL_TOKEN` |
+| GitHub environment `PROD` (only `main` can use it) | Production `DATABASE_URL_UNPOOLED`, `VERCEL_TOKEN` |
 | Vercel | The app's runtime secrets, as listed in 0008 |
 
+- `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` aren't secret. Store them as variables in the same GitHub environments.
 - Limit the Vercel token to this project and give it an expiry date.
 - Pull request workflows use no real secrets, only test values.
 
@@ -116,13 +123,14 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 **Scope**
 
 - For the MVP: the three checks, the deployment workflow, the migration script, and tests for services. Auth tests ship with accounts, if they make the release (0005).
-- Later: one Playwright test against a local build in CI, coverage reports, per-PR previews, a manual approval before production, a separate database role for the app that can't change tables, and a check that only `dev` or hotfix branches target `main`.
+- Later: one Playwright test against a local build in CI, coverage reports, per-PR previews, a separate database role for the app that can't change tables, and a check that only `dev` or hotfix branches target `main`.
 
 **Trade-offs accepted**
 
 - More setup before the MVP than option A, and a pipeline to maintain.
 - A Vercel token stored in GitHub must be replaced before it expires.
-- QA and production share one Vercel project, so the token in `qa` can also deploy to production. The separate GitHub environments isolate the database credentials, not Vercel access.
+- Until a deployment is approved, its environment is behind its branch. QA may not show the latest `dev`.
+- QA and production share one Vercel project, so the token in `QA` can also deploy to production. The separate GitHub environments isolate the database credentials, not Vercel access.
 - For the MVP, the app and migrations use the same database role, so the app's own credential can also change tables.
 - Vercel's system variables, such as `VERCEL_URL`, aren't available during the build.
 

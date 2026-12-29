@@ -36,7 +36,7 @@ Release branches are not used for now. Add them if we need to test one version w
 **Releases**
 1. Test the release candidate in QA.
 2. Update the version and changelog through a PR into `dev`.
-3. Open a release PR from `dev` to `main` and merge it with a merge commit. Don't squash it: squashing between long-lived branches causes repeated conflicts. Merging deploys to production (0009).
+3. Open a release PR from `dev` to `main` and merge it with a merge commit. Don't squash it: squashing between long-lived branches causes repeated conflicts. Merging starts the production deployment, which waits for approval (0009).
 4. Tag the merge commit on `main` (e.g., `v2027.1.0`; format in 0007) and publish a GitHub Release.
 
 **Production hotfixes**

@@ -4,13 +4,15 @@ name: CI
 on:
   pull_request:
     branches: [dev, main]
+  workflow_call:
 
 permissions:
   contents: read
 
-# Cancel outdated runs of the same PR.
+# Cancel outdated runs of the same PR. When deploy.yml calls this workflow there is
+# no PR number, so the run ID keeps deploy runs from cancelling each other's checks.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
