@@ -50,12 +50,15 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 Set up:
 
 - `.github/workflows/ci.yml` runs two jobs on PRs into `dev` and `main`: `checks` (lint, type-check, unit tests) and `build`. Don't add path filters or rename the jobs.
+- `.github/workflows/deploy.yml` runs on pushes to `main`: it calls `ci.yml`, waits for the owner's approval (`PROD` GitHub environment), then builds and deploys with the Vercel CLI. Vercel's Git deployments are off (`vercel.json`).
+- The Vercel CLI version is pinned in `deploy.yml`. Bump it by hand.
 - Vitest for unit tests. `server-only` is aliased to an empty module in `vitest.config.mts`.
 - Remove `passWithNoTests` from `vitest.config.mts` when adding the first service test.
 
-Not set up yet: deployment, migrations, and integration tests. When adding them:
+Not set up yet: QA deploys, migrations, and integration tests. When adding them:
 
-- GitHub Actions runs checks, builds, applies migrations, then deploys with the Vercel CLI. Vercel's Git deployments are off.
+- QA deploys also wait for approval, through the `QA` GitHub environment.
+- Deploy workflows apply migrations after the build and before the deploy.
 - Vitest for integration tests too. No end-to-end tests before the MVP release.
 - Generate migrations with `drizzle-kit generate`; apply them with the migration script, not `drizzle-kit migrate`.
 - Schema changes must work with the previous app version: add first, remove in a later release.
