@@ -30,7 +30,7 @@ Ruled out: Auth.js / NextAuth (security-patch maintenance only; its maintainers 
 **Dropped on 2026-12-24**
 - GitHub OAuth and a seeded demo account. Both were in the original decision, but the owner chose a smaller scope.
 
-Accounts ship together with ratings, if there's time before `v2027.1.0`. Otherwise both move to the next release.
+Accounts ship together with ratings in `v2027.2.0` (updated 2026-12-29).
 
 **Deferred until a verified sending domain exists (post-MVP)**
 - Email verification, password reset, magic links (Resend free tier).

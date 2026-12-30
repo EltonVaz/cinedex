@@ -38,7 +38,7 @@ JustWatch's own API is partner-only (no self-serve free tier), so it wasn't an o
 - Provider data sits behind the same backend provider interface as metadata, so a deep-link source can be added later without UI rewrites.
 
 **Scope**
-- "Which platforms carry this movie" moves up to an **MVP stretch item**, since it costs no extra API calls.
+- "Which platforms carry this movie" was an MVP stretch item, since it costs no extra API calls. It moved to "Later" on 2026-12-29.
 - "Filter watchlist by my services" stays post-MVP.
 - Movie of the Night deep links stay in the backlog as an optional enhancement (revisit its quota and terms first).
 

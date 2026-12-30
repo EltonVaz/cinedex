@@ -4,42 +4,41 @@
 A portfolio project, built as if it were a small startup: sprints, backlog, PRs, releases.
 
 ## Target outcome
-A deployed, basic initial MVP by Jan 3, 2027. It doesn't need to be big. A small, working, live version is the goal. Everything else goes in the backlog for later.
+A deployed, basic initial MVP. Jan 3, 2027 is a goal, not a hard deadline. It doesn't need to be big. A small, working, live version is the goal. Everything else goes in the backlog for later.
 
 ## Planning approach
 Don't assume fixed weekly hours. Use flexible-length sprints sized by scope, and keep the backlog strictly prioritized so there is always a shippable MVP.
 
 ## Timeline
 - Dec 18-23, 2026: planning and decisions (data sources, stack, database, auth, hosting, MVP scope, backlog).
-- Dec 24 - Jan 3: repo setup, hello-world deploy, then build and deploy the MVP.
-- After Jan 3: polish and later features, no fixed deadline.
+- From Dec 24: repo setup, hello-world deploy, then build and release `v2027.1.0`, followed by `v2027.2.0`. No hard deadlines.
 
 ## MVP scope
-Agreed on 2026-12-24. The first release is `v2027.1.0`.
+Agreed on 2026-12-24, updated on 2026-12-29.
 
-Must ship, in this order:
-1. CI: lint, type-check, unit tests, build
-2. Hello-world deploy to production
-3. QA environment on `dev`
-4. Database setup, migrations, and tests against Postgres
-5. Movie search
-6. Movie details page, cached in our database
-7. TMDB attribution: footer and About page
-8. Error and empty states
-9. Mobile layout
-10. Final QA, README, and the release
+First release, `v2027.1.0`, in this order:
+1. CI: lint, type-check, unit tests, build (#8)
+2. Hello-world deploy to production (#9)
+3. QA environment on `dev` (#10)
+4. Database setup and tests against Postgres (#17), then migrations in the QA and production pipeline (#18)
+5. Movie search (#19)
+6. Movie data and caching (#20), then the movie details page (#21)
+7. TMDB attribution: footer and About page (#22)
+8. Error, loading, and not-found states (#23)
+9. Mobile and accessibility pass (#24)
+10. Final QA, README, and the release (#25)
 
-If there's time before the release, in this order:
+Next release, `v2027.2.0`, in this order (issues not written yet):
 
 11. Email/password accounts
 12. Rate movies (our own ratings)
 13. "My ratings" page
 14. Watchlist
-15. Streaming platforms on the details page
 
-Accounts and ratings ship together or not at all. Anything unfinished moves to the next release.
+Accounts and ratings ship together.
 
 Later:
+- Streaming platforms on the details page
 - Popular movies on the home page
 - See ratings from popular external sources (e.g., IMDb, Rotten Tomatoes)
 - Side-by-side comparison of external ratings and community ratings
@@ -85,9 +84,12 @@ Real user auth, sensible schema design, third-party API integration with caching
 Updated 2026-12-29. Update this section when a work item is finished.
 
 - **Live:** https://cinedex-app.vercel.app (starter page). Deployed by GitHub Actions from `main` after approval in the `PROD` environment.
+- **QA:** https://cinedex-app-qa.vercel.app (requires a Vercel login). Deployed automatically from `dev` after the checks pass.
 - **Released:** nothing yet. The first release is `v2027.1.0`.
-- **Done from the MVP scope:** items 1-2 (#8, #9).
-- **Next:** item 3, QA (#10). Then write the issues for items 4-10, starting with the database.
+- **Done from the MVP scope:** items 1-3 (#8, #9, #10).
+- **Next:** #17, set up Postgres, Drizzle, and integration tests.
+- **Planned:** an untagged `dev` to `main` merge as the last step of #18, to test the production deploy job and the first production migration before release day. After that, `main` waits for TMDB attribution (#22).
+- **Open follow-up:** #15, confirm Dependabot updates deploy to QA.
 
 - [ ] Accounts created as needed
 - [x] Data sources researched and chosen
@@ -96,7 +98,7 @@ Updated 2026-12-29. Update this section when a work item is finished.
 - [x] Hosting chosen
 - [x] CI/CD chosen
 - [x] MVP scope defined
-- [ ] Backlog written (items 1-3 are issues #8-#10)
+- [x] Backlog written for `v2027.1.0` (#8-#10, #17-#25)
 - [x] Release plan drafted
 - [x] Repo set up (scaffold, docs, Dependabot, branch protection)
 - [ ] GitHub Projects board, labels, and issue templates set up
@@ -104,7 +106,7 @@ Updated 2026-12-29. Update this section when a work item is finished.
 
 ## Decisions made
 - 0001 (2026-12-18): TMDB for movie metadata and posters (MVP); OMDb for external ratings (post-MVP), with TMDB's score as fallback. See `docs/decisions/0001-movie-metadata-and-ratings-sources.md`.
-- 0002 (2026-12-18): TMDB watch providers (JustWatch data) for streaming availability; links go to TMDB's watch page, no deep links. "Which platforms carry this movie" becomes an MVP stretch item. See `docs/decisions/0002-streaming-availability-source.md`.
+- 0002 (2026-12-18): TMDB watch providers (JustWatch data) for streaming availability; links go to TMDB's watch page, no deep links. "Which platforms carry this movie" was an MVP stretch item; moved to "Later" on 2026-12-29. See `docs/decisions/0002-streaming-availability-source.md`.
 - 0003 (2026-12-18): Next.js 16 (App Router, React, TypeScript) as a single full-stack app; no BaaS as the application backend. Favors Vercel for hosting and a serverless-friendly database. See `docs/decisions/0003-tech-stack.md`.
 - 0004 (2026-12-24): Neon Postgres (free plan) with Drizzle ORM (pinned 0.45.x) and drizzle-kit SQL migrations; `pg` driver on Neon's pooled URL; local Docker Postgres and a Postgres service container in CI. See `docs/decisions/0004-database-and-data-access.md`.
 - 0005 (2026-12-24): Better Auth (1.7.x) with the Drizzle adapter; sign-in is email/password without verification; database sessions. GitHub sign-in and the demo account were dropped during scope planning. Email verification, reset, and magic links wait for a verified sending domain. See `docs/decisions/0005-authentication.md`.
