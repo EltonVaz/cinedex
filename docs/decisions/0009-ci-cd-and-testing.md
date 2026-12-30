@@ -130,7 +130,7 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 
 **Scope**
 
-- For the MVP: the three checks, the deployment workflow, the migration script, and tests for services. Auth tests ship with accounts, if they make the release (0005).
+- For the MVP: the three checks, the deployment workflow, the migration script, and tests for services. Auth tests ship with accounts in `v2027.2.0` (0005).
 - Later: one Playwright test against a local build in CI, coverage reports, per-PR previews, a separate database role for the app that can't change tables, and a check that only `dev` or hotfix branches target `main`.
 
 **Trade-offs accepted**
@@ -148,4 +148,3 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 - The migration step against Neon. Production deployment was tested on 2026-12-29 (#9), but without migrations. Migration failure and rollback were tested only on local Postgres 16.
 - Vercel secrets can't be read back after saving. Confirm the build works without their values.
 - Whether Hobby blocks CLI deployments when the latest commit's author is Dependabot. Vercel documents an author check for private repositories; one third-party report describes it for CLI deployments too. Tracked in #15.
-- That the QA address follows each `dev` deployment. Hobby allowed assigning it to `dev`, but nothing had deployed there when this was written. If it doesn't, set the address with `vercel alias` after each QA deployment.

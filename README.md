@@ -9,7 +9,7 @@ A movie tracking web app for finding, rating, and saving movies to watch.
 - Search for movies
 - View movie details
 
-If time allows before the first release: user accounts, movie ratings, a watchlist, and streaming platforms. See the [project brief](docs/project-brief.md) for the full scope.
+The next release adds user accounts, movie ratings, and a watchlist. See the [project brief](docs/project-brief.md) for the full scope.
 
 ## Tech stack
 
