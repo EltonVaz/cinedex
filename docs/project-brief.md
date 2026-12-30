@@ -7,7 +7,7 @@ A portfolio project, built as if it were a small startup: sprints, backlog, PRs,
 A deployed, basic initial MVP. Jan 3, 2027 is a goal, not a hard deadline. It doesn't need to be big. A small, working, live version is the goal. Everything else goes in the backlog for later.
 
 ## Planning approach
-Don't assume fixed weekly hours. Use flexible-length sprints sized by scope, and keep the backlog strictly prioritized so there is always a shippable MVP.
+Don't assume fixed weekly hours. Plan by release, sized by scope, and keep the backlog strictly prioritized so there is always a shippable MVP.
 
 ## Timeline
 - Dec 18-23, 2026: planning and decisions (data sources, stack, database, auth, hosting, MVP scope, backlog).
@@ -76,7 +76,7 @@ Real user auth, sensible schema design, third-party API integration with caching
 
 ## Process
 - Sprint 0: research and decisions, repo setup, CI, hello-world deploy, templates
-- One milestone for the whole MVP (`v2027.1.0`); after it, flexible-length sprints with one milestone each
+- One milestone per release (e.g., `v2027.1.0`); work through its issues in priority order
 - Branching: feature branches → `dev` (QA) → `main` (production). See 0006.
 - Releases use calendar versioning, `vYEAR.RELEASE.PATCH` (see 0007). The first release (`v2027.1.0`) is the deployed MVP.
 
