@@ -8,17 +8,26 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --project unit --passWithNoTests",
+    "test:integration": "vitest run --project integration",
+    "db:migrate": "node database/scripts/migrate.mts",
+    "db:check": "node database/scripts/generate-types.mts --check",
+    "db:types": "node database/scripts/generate-types.mts"
   },
   "dependencies": {
+    "@pgtyped/runtime": "2.6.0",
     "next": "16.5.3",
+    "pg": "8.23.1",
+    "postgrator": "8.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1"
   },
   "devDependencies": {
+    "@pgtyped/cli": "2.6.0",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "^24.19.5",
+    "@types/pg": "8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
@@ -26,5 +35,8 @@
     "tailwindcss": "4.3.5",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
+  },
+  "scarfSettings": {
+    "enabled": false
   }
 }

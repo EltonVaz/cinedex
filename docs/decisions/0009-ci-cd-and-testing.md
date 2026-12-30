@@ -1,6 +1,6 @@
 # 0009: CI/CD and testing
 
-- **Status:** Accepted. Updated 2026-12-29: production deployments wait for manual approval; QA deploys automatically.
+- **Status:** Accepted. Updated 2026-12-29: production deployments wait for manual approval; QA deploys automatically. Test commands agreed for #17, and migrations moved to plain SQL (0010).
 - **Date:** 2026-12-24
 - **Decider:** Project owner
 
@@ -48,7 +48,7 @@ The same checks run on PRs into `dev` and `main`, and all are required to merge:
 |---|---|---|
 | `checks` | Lint, type-check, unit tests | First |
 | `build` | `next build`, with no database or secrets | First |
-| `integration` | Migrations and integration tests on a Postgres service container, plus a check that schema changes have a committed migration | With the first schema PR |
+| `integration` | Migrations and integration tests on a Postgres service container, plus a check that the query types match the database | With the first schema PR |
 
 - Make a check required only after its job exists, or it blocks every PR.
 - Don't use path filters on these workflows. A skipped required workflow also blocks the PR.
@@ -95,7 +95,8 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 
 **Migrations**
 
-- `drizzle-kit generate` creates the SQL files. A short script using Drizzle's built-in migrator applies them everywhere: locally, in CI, and in both environments. In our test, `drizzle-kit migrate` failed without printing a reason; the script shows the failing SQL.
+- Migrations are SQL files written by hand. A short script using Postgrator applies them everywhere: locally, in CI, and in both environments. It shows the failing SQL (0010).
+- `npm run db:check` runs after the migrations. It fails if a query no longer fits the database, or if the committed query types are out of date (0010).
 - Migrations use Neon's direct connection (`DATABASE_URL_UNPOOLED`). The app keeps using the pooled one.
 - If a migration fails, all pending migrations roll back, nothing deploys, and the old version stays live. Fix it through a new PR.
 - The old code runs briefly on the new schema, and stays on it if the deploy step fails. Schema changes must therefore work with the previous version: add first, remove in a later release.
@@ -118,7 +119,8 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 
 - Vitest 5 for unit tests of `services` and `providers`, and for integration tests against Postgres.
 - Importing `server-only` fails in Vitest, so the config needs an alias to the package's empty module.
-- `passWithNoTests` is on until the first service test is added, then removed.
+- Two commands, split by file name: `npm test` runs `*.test.ts` with no database, and `npm run test:integration` runs `*.integration.test.ts` against Postgres.
+- `passWithNoTests` applies only to `npm test`, until the first service test is added. The integration job must fail if it finds no tests.
 - Keep logic in `services`, where it can be tested. Check pages by hand in QA before each release.
 
 **Tooling**

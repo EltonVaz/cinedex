@@ -1,6 +1,6 @@
 # 0001: Movie metadata, posters, and external ratings sources
 
-- **Status:** Accepted
+- **Status:** Accepted. Updated 2026-12-29: `imdb_id` is added with external ratings, not in the MVP.
 - **Date:** 2026-12-18
 - **Decider:** Project owner
 
@@ -34,7 +34,7 @@ Also noted:
 - OMDb: content is CC BY-NC 4.0, so credit OMDb and no commercial use. Free key: 1,000 requests/day. No high-res poster API on the free key, so posters always come from TMDB.
 
 **Design**
-- `tmdb_id` is the stable external key for movies; store `imdb_id` (from TMDB external IDs) to join OMDb later.
+- `tmdb_id` is the stable external key for movies. `imdb_id` (from TMDB external IDs) joins OMDb; add it as an optional column with the external ratings feature, because nothing uses it before then.
 - Cache movie rows with `last_fetched_at`; refresh on read when stale (target 30–90 days, hard ceiling under 6 months).
 - Fetch OMDb ratings lazily (when a user opens a movie), cache them, and stop calling OMDb once the daily cap is near; show TMDB's score or "unavailable" instead of failing the page.
 - Each source sits behind a small provider/adapter interface in the backend so sources can be swapped or added without touching UI code.
