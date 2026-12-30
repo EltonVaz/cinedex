@@ -66,7 +66,7 @@ TMDB's own user score isn't shown in the MVP. It stays the fallback for external
 ## Open decisions
 1. ~~Data/API sources~~: decided in 0001 and 0002.
 2. ~~Tech stack~~: decided in 0003.
-3. ~~Database~~: decided in 0004.
+3. ~~Database~~: decided in 0004 and 0010.
 4. ~~Authentication~~: decided in 0005.
 5. ~~Hosting and deployment~~: decided in 0008.
 6. ~~CI/CD and testing~~: decided in 0009.
@@ -81,13 +81,13 @@ Real user auth, sensible schema design, third-party API integration with caching
 - Releases use calendar versioning, `vYEAR.RELEASE.PATCH` (see 0007). The first release (`v2027.1.0`) is the deployed MVP.
 
 ## Current status
-Updated 2026-12-29. Update this section when a work item is finished.
+Updated 2026-12-30. Update this section when a work item is finished.
 
 - **Live:** https://cinedex-app.vercel.app (starter page). Deployed by GitHub Actions from `main` after approval in the `PROD` environment.
 - **QA:** https://cinedex-app-qa.vercel.app (requires a Vercel login). Deployed automatically from `dev` after the checks pass.
 - **Released:** nothing yet. The first release is `v2027.1.0`.
-- **Done from the MVP scope:** items 1-3 (#8, #9, #10).
-- **Next:** #17, set up Postgres, SQL migrations, and integration tests.
+- **Done from the MVP scope:** items 1-3 (#8, #9, #10) and the first half of item 4 (#17): local Postgres, SQL migrations, typed queries, and integration tests in CI. No deployed environment has a database yet.
+- **Next:** #18, create the Neon databases and add migrations to the QA and production pipeline.
 - **Planned:** an untagged `dev` to `main` merge as the last step of #18, to test the production deploy job and the first production migration before release day. After that, `main` waits for TMDB attribution (#22).
 - **Open follow-up:** #15, confirm Dependabot updates deploy to QA.
 
