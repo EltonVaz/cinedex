@@ -2,7 +2,7 @@
 
 A movie tracking web app for finding, rating, and saving movies to watch.
 
-**Status:** early development, not deployed yet
+**Status:** early development. The starter page is live at <https://cinedex-app.vercel.app>.
 
 ## Planned MVP
 
@@ -18,8 +18,8 @@ If time allows before the first release: user accounts, movie ratings, a watchli
 - Neon Postgres (chosen, not yet added)
 - Drizzle ORM (chosen, not yet added)
 - Better Auth (chosen, not yet added)
-- Vercel (chosen, not yet set up)
-- GitHub Actions (pull request checks; deployment not yet set up)
+- Vercel (production and QA hosting)
+- GitHub Actions (pull request checks and deployments)
 - Vitest (unit tests)
 
 ## Getting started
@@ -64,6 +64,8 @@ Pull requests into `dev` and `main` run all four in GitHub Actions.
 ## Workflow
 
 Feature branches merge into `dev` (QA) through pull requests. Releases merge `dev` into `main` (production) and are tagged.
+
+Merging to `dev` deploys to QA once the checks pass. Production deploys also wait for manual approval.
 
 ## Data attribution
 
