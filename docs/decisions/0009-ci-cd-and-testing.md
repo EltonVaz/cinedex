@@ -1,6 +1,6 @@
 # 0009: CI/CD and testing
 
-- **Status:** Accepted. Updated 2026-12-29: deployments wait for manual approval.
+- **Status:** Accepted. Updated 2026-12-29: production deployments wait for manual approval; QA deploys automatically.
 - **Date:** 2026-12-24
 - **Decider:** Project owner
 
@@ -59,13 +59,14 @@ The same checks run on PRs into `dev` and `main`, and all are required to merge:
 A push to `dev` or `main` runs these steps in order, stopping at the first failure:
 
 1. Run the same checks on the merged commit.
-2. Wait for the owner to approve the deployment in GitHub.
+2. Production only: wait for the owner to approve the deployment in GitHub.
 3. Pull the environment's settings and build with the Vercel CLI.
 4. Apply migrations to that environment's database.
 5. Deploy the finished build.
 
-- Both environments require approval, so nothing goes live only because of a merge. It uses GitHub's required reviewers setting, which is free for public repositories. The owner is the reviewer, so leave "Prevent self-review" off.
-- Reject a waiting deployment that isn't wanted. Until it is approved or rejected, newer ones for that environment wait behind it.
+- Production requires approval, so nothing goes live only because of a merge. It uses GitHub's required reviewers setting, which is free for public repositories. The owner is the reviewer, so leave "Prevent self-review" off.
+- QA needs no approval, so it always follows `dev`. Its separate database keeps production data out of reach.
+- Reject a waiting production deployment that isn't wanted. Until it is approved or rejected, newer ones wait behind it.
 - The checks run through a reusable workflow: the deploy workflow calls `ci.yml`. The app therefore builds twice per deploy, once in the checks and once with the Vercel CLI.
 - Turn off Git deployments in `vercel.json`, and set the install command to `npm ci`. Vercel's default, `npm install`, rewrites `package-lock.json`:
 
@@ -79,11 +80,18 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
   }
   ```
 
-- Run one deployment at a time per environment, and never cancel one in progress. GitHub keeps only one run waiting, so a newer push replaces an older waiting run.
+- Each branch has its own concurrency group, so a production deployment waiting for approval doesn't block QA. Run one deployment at a time per environment, and never cancel one in progress. GitHub keeps only one run waiting, so a newer push replaces an older waiting run.
 - Pin the Vercel CLI version in the workflow and bump it by hand. Dependabot doesn't track it.
-- QA deployments pass the branch name to the CLI (`--git-branch` when pulling, `githubCommitRef` metadata when deploying) so `dev`'s variables and domain apply.
-- Give QA a fixed `*.vercel.app` address by assigning a project domain to the `dev` branch.
+- QA deployments pass the branch name to the CLI (`--git-branch` when pulling, `githubDeployment=1` and `githubCommitRef` metadata when deploying) so `dev`'s variables and domain apply.
+- Give QA a fixed `*.vercel.app` address by assigning a project domain to the `dev` branch. The GitHub repository is connected to the Vercel project for this. Vercel's GitHub app can access only this repository.
 - Deploy `main` first. A new Vercel project's first deployment is always production.
+
+**Rollback**
+
+- The normal way is a PR that reverts the change. QA redeploys automatically; production needs approval.
+- For a quick QA rollback, re-run the last good deploy run in GitHub Actions. The next merge to `dev` replaces it.
+- For a quick production rollback, use Vercel's Instant Rollback. Hobby can go back only to the previous production deployment, and new deployments don't reach the live address until the rollback is undone.
+- None of these undo migrations.
 
 **Migrations**
 
@@ -103,7 +111,7 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 | Vercel | The app's runtime secrets, as listed in 0008 |
 
 - `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` aren't secret. Store them as variables in the same GitHub environments.
-- Limit the Vercel token to this project and give it an expiry date.
+- Use a separate Vercel token for each environment. Limit each one to this project and give it an expiry date.
 - Pull request workflows use no real secrets, only test values.
 
 **Tests**
@@ -128,15 +136,16 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 **Trade-offs accepted**
 
 - More setup before the MVP than option A, and a pipeline to maintain.
-- A Vercel token stored in GitHub must be replaced before it expires.
-- Until a deployment is approved, its environment is behind its branch. QA may not show the latest `dev`.
-- QA and production share one Vercel project, so the token in `QA` can also deploy to production. The separate GitHub environments isolate the database credentials, not Vercel access.
+- The Vercel tokens stored in GitHub must be replaced before they expire.
+- Until a deployment is approved, production is behind `main`.
+- A merge to `dev` changes QA right away. Hold other merges during final QA for a release.
+- QA and production share one Vercel project, so the token in `QA` can also deploy to production. The separate GitHub environments isolate the database credentials, not Vercel access. With no approval on QA, the `dev`-only limit on that environment is the main protection.
 - For the MVP, the app and migrations use the same database role, so the app's own credential can also change tables.
 - Vercel's system variables, such as `VERCEL_URL`, aren't available during the build.
 
 **Unverified / to re-check**
 
-- The full pipeline against Vercel and Neon. Migration failure and rollback were tested only on local Postgres 16.
+- The migration step against Neon. Production deployment was tested on 2026-12-29 (#9), but without migrations. Migration failure and rollback were tested only on local Postgres 16.
 - Vercel secrets can't be read back after saving. Confirm the build works without their values.
-- Whether Hobby blocks CLI deployments when the latest commit's author is Dependabot. Vercel documents an author check for private repositories; one third-party report describes it for CLI deployments too.
-- That a second `*.vercel.app` domain can be assigned to `dev` on Hobby. If not, set the address with `vercel alias` after each QA deployment.
+- Whether Hobby blocks CLI deployments when the latest commit's author is Dependabot. Vercel documents an author check for private repositories; one third-party report describes it for CLI deployments too. Tracked in #15.
+- That the QA address follows each `dev` deployment. Hobby allowed assigning it to `dev`, but nothing had deployed there when this was written. If it doesn't, set the address with `vercel alias` after each QA deployment.

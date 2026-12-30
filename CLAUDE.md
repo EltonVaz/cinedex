@@ -43,6 +43,8 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 ## Hosting (0008)
 
 - Vercel Hobby, one project: `main` deploys to production, `dev` to QA. Other branches don't deploy.
+- Production: https://cinedex-app.vercel.app (public).
+- QA: https://cinedex-app-qa.vercel.app (assigned to `dev` in Vercel, requires a Vercel login).
 - QA and production have separate Neon projects and secrets.
 
 ## CI/CD and testing (0009)
@@ -50,15 +52,17 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 Set up:
 
 - `.github/workflows/ci.yml` runs two jobs on PRs into `dev` and `main`: `checks` (lint, type-check, unit tests) and `build`. Don't add path filters or rename the jobs.
-- `.github/workflows/deploy.yml` runs on pushes to `main`: it calls `ci.yml`, waits for the owner's approval (`PROD` GitHub environment), then builds and deploys with the Vercel CLI. Vercel's Git deployments are off (`vercel.json`).
+- `.github/workflows/deploy.yml` runs on pushes to `dev` and `main`: it calls `ci.yml`, then builds and deploys with the Vercel CLI. Vercel's Git deployments are off (`vercel.json`).
+  - `deploy-qa` (`dev`, `QA` GitHub environment) starts automatically after the checks pass. Never use `--prod` in it.
+  - `deploy-production` (`main`, `PROD` GitHub environment) waits for the owner's approval.
+  - Each branch has its own concurrency group. Never cancel a deploy in progress.
 - The Vercel CLI version is pinned in `deploy.yml`. Bump it by hand.
 - Vitest for unit tests. `server-only` is aliased to an empty module in `vitest.config.mts`.
 - Remove `passWithNoTests` from `vitest.config.mts` when adding the first service test.
 
-Not set up yet: QA deploys, migrations, and integration tests. When adding them:
+Not set up yet: migrations and integration tests. When adding them:
 
-- QA deploys also wait for approval, through the `QA` GitHub environment.
-- Deploy workflows apply migrations after the build and before the deploy.
+- Both deploy jobs apply migrations after the build and before the deploy.
 - Vitest for integration tests too. No end-to-end tests before the MVP release.
 - Generate migrations with `drizzle-kit generate`; apply them with the migration script, not `drizzle-kit migrate`.
 - Schema changes must work with the previous app version: add first, remove in a later release.

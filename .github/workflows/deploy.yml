@@ -2,21 +2,55 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [dev, main]
 
 permissions:
   contents: read
 
-# One deployment at a time. Never cancel one in progress.
+# Each branch has its own queue, so a production deploy waiting for approval
+# doesn't block QA. Never cancel a deploy in progress.
 concurrency:
-  group: deploy-production
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: false
+
+env:
+  # Dependabot doesn't track this version. Bump it by hand.
+  VERCEL_CLI_VERSION: 69.10.0
 
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
 
-  deploy:
+  deploy-qa:
+    if: github.ref_name == 'dev'
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: QA
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global "vercel@$VERCEL_CLI_VERSION"
+      - run: vercel pull --yes --environment=preview --git-branch=dev
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      # Installs dependencies with the installCommand in vercel.json.
+      - run: vercel build
+      # The metadata links the deployment to dev, so dev's domain points to it.
+      - run: vercel deploy --prebuilt --meta githubDeployment=1 --meta githubCommitRef=dev
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+  deploy-production:
+    if: github.ref_name == 'main'
     needs: ci
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -32,8 +66,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      # Dependabot doesn't track this version. Bump it by hand.
-      - run: npm install --global vercel@69.10.0
+      - run: npm install --global "vercel@$VERCEL_CLI_VERSION"
       - run: vercel pull --yes --environment=production
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

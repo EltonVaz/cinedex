@@ -82,6 +82,13 @@ Real user auth, sensible schema design, third-party API integration with caching
 - Releases use calendar versioning, `vYEAR.RELEASE.PATCH` (see 0007). The first release (`v2027.1.0`) is the deployed MVP.
 
 ## Current status
+Updated 2026-12-29. Update this section when a work item is finished.
+
+- **Live:** https://cinedex-app.vercel.app (starter page). Deployed by GitHub Actions from `main` after approval in the `PROD` environment.
+- **Released:** nothing yet. The first release is `v2027.1.0`.
+- **Done from the MVP scope:** items 1-2 (#8, #9).
+- **Next:** item 3, QA (#10). Then write the issues for items 4-10, starting with the database.
+
 - [ ] Accounts created as needed
 - [x] Data sources researched and chosen
 - [x] Framework stack chosen (frontend, backend, BaaS)
@@ -93,7 +100,7 @@ Real user auth, sensible schema design, third-party API integration with caching
 - [x] Release plan drafted
 - [x] Repo set up (scaffold, docs, Dependabot, branch protection)
 - [ ] GitHub Projects board, labels, and issue templates set up
-- [ ] Hello-world deploy
+- [x] Hello-world deploy (2026-12-29)
 
 ## Decisions made
 - 0001 (2026-12-18): TMDB for movie metadata and posters (MVP); OMDb for external ratings (post-MVP), with TMDB's score as fallback. See `docs/decisions/0001-movie-metadata-and-ratings-sources.md`.
@@ -104,4 +111,4 @@ Real user auth, sensible schema design, third-party API integration with caching
 - 0006 (2026-12-24): Two long-lived branches mapped to environments: `dev` (default, QA) and `main` (production). Feature PRs squash into `dev`; release PRs merge `dev` into `main` and are tagged. No release branches for now. See `docs/decisions/0006-branching-and-environments.md`.
 - 0007 (2026-12-24): Calendar versioning for releases, `vYEAR.RELEASE.PATCH`; the MVP is `v2027.1.0`. See `docs/decisions/0007-release-versioning.md`.
 - 0008 (2026-12-24): Vercel Hobby, one project: `main` is production, `dev` is QA on a fixed preview URL; other branches don't deploy. Separate Neon projects for QA and production. No custom domain for the MVP. See `docs/decisions/0008-hosting-and-deployment.md`.
-- 0009 (2026-12-24): GitHub Actions runs checks, then migrations, then deploys to Vercel with the CLI; Vercel's Git deployments are off. Vitest for unit and integration tests; end-to-end tests come after the MVP. See `docs/decisions/0009-ci-cd-and-testing.md`.
+- 0009 (2026-12-24): GitHub Actions runs checks, then migrations, then deploys to Vercel with the CLI; Vercel's Git deployments are off. QA deploys automatically; production waits for approval. Vitest for unit and integration tests; end-to-end tests come after the MVP. See `docs/decisions/0009-ci-cd-and-testing.md`.
