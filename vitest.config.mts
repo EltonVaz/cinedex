@@ -1,5 +1,7 @@
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
+
+const integrationTests = "**/*.integration.test.ts";
 
 export default defineConfig({
   resolve: {
@@ -14,7 +16,25 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    // Remove when the first service test is added.
-    passWithNoTests: true,
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          include: ["**/*.test.ts"],
+          exclude: [...configDefaults.exclude, integrationTests],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "integration",
+          include: [integrationTests],
+          globalSetup: "./lib/db/test-setup.ts",
+          // Test files share one database.
+          fileParallelism: false,
+        },
+      },
+    ],
   },
 });
