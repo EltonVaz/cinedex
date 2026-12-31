@@ -86,12 +86,14 @@ Updated 2026-12-30. Update this section when a work item is finished.
 - **Live:** https://cinedex-app.vercel.app (starter page). Deployed by GitHub Actions from `main` after approval in the `PROD` environment.
 - **QA:** https://cinedex-app-qa.vercel.app (requires a Vercel login). Deployed automatically from `dev` after the checks pass.
 - **Released:** nothing yet. The first release is `v2027.1.0`.
-- **Done from the MVP scope:** items 1-3 (#8, #9, #10) and the first half of item 4 (#17): local Postgres, SQL migrations, typed queries, and integration tests in CI.
-- **In progress:** #18. Both Neon projects exist, and both deploy jobs apply migrations before deploying. Still to do: confirm a failed migration stops the QA deploy, then run the first QA and production migrations.
+- **Databases:** separate Neon projects for QA and production. Both have an empty `movies` table. No page reads the database yet.
+- **Done from the MVP scope:** items 1-4 (#8, #9, #10, #17, #18). Migrations run automatically before each QA and production deploy, and a failed migration stops the deploy.
 - **Next:** #19, movie search.
 - **Before accounts (`v2027.2.0`):** #29 must be finished before any personal data is stored.
-- **Planned:** an untagged `dev` to `main` merge as the last step of #18, to test the production deploy job and the first production migration before release day. After that, `main` waits for TMDB attribution (#22).
-- **Open follow-up:** #15, confirm Dependabot updates deploy to QA.
+- **On hold:** no more merges to `main` until TMDB attribution is done (#22).
+- **Open follow-ups:**
+  - #15, confirm Dependabot updates deploy to QA.
+  - Dependabot's `glob` alert. Postgrator 8.0.1 doesn't allow the fixed version, but it doesn't use the affected options. Don't downgrade Postgrator to fix it.
 
 - [ ] Accounts created as needed
 - [x] Data sources researched and chosen
