@@ -96,4 +96,4 @@ lib/db/         connection code and integration tests
 **Unverified / to re-check**
 
 - Resolved 2026-12-30: Postgrator and PgTyped both work on Postgres 18.7.
-- Migrations against Neon's direct connection (#18).
+- Resolved 2026-12-30: migrations work on Neon's direct connection (#18).

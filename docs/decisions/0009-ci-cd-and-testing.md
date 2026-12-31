@@ -158,6 +158,6 @@ One approval covers the build, the migrations, and the deploy, so check everythi
 
 **Unverified / to re-check**
 
-- The migration step against Neon. Production deployment was tested on 2026-12-29 (#9), but without migrations. Migration failure and rollback were tested only on local Postgres 16.
-- Vercel secrets can't be read back after saving. Confirm the build works without their values.
+- Resolved 2026-12-30 (#18): migrations work on Neon in QA and production. A missing database secret stopped the first QA deploy at the migration step, and nothing was deployed. Rolling back a migration that fails partway was tested only on local Postgres.
+- Resolved 2026-12-30 (#18): the build works when Vercel secrets can't be read back. No page uses them yet, so check again when one does.
 - Whether Hobby blocks CLI deployments when the latest commit's author is Dependabot. Vercel documents an author check for private repositories; one third-party report describes it for CLI deployments too. Tracked in #15.
