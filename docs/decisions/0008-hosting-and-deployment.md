@@ -45,6 +45,7 @@ Limits checked on 2026-12-24.
 - Put production secrets in the Production environment. Add QA secrets as Preview variables limited to the `dev` branch.
 - Each environment gets its own `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, and `TMDB_API_READ_ACCESS_TOKEN`.
 - Turn off Vercel's automatic Git deployments in `vercel.json`. GitHub Actions deploys `main` and `dev` (0009).
+- Set the function region to `iad1` in `vercel.json`, so it stays next to the databases. If the databases move, change it too.
 - Keep Vercel's default protection on, so QA requires a Vercel login. Production stays public.
 
 **Auth**
@@ -52,6 +53,7 @@ Limits checked on 2026-12-24.
 
 **Database**
 - Two Neon projects keep QA from using production's compute and storage allowance.
+- The projects are `cinedex-prod` and `cinedex-qa`, both on Postgres 18 in AWS US East 1 (N. Virginia). That is the same region as Vercel's `iad1`, where the app's functions run. A Neon project's region can't be changed later.
 
 **Custom domain**
 - Auth email (verification, reset, magic links) stays deferred (0005).

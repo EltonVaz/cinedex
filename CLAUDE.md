@@ -63,16 +63,16 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 - Vercel Hobby, one project: `main` deploys to production, `dev` to QA. Other branches don't deploy.
 - Production: https://cinedex-app.vercel.app (public).
 - QA: https://cinedex-app-qa.vercel.app (assigned to `dev` in Vercel, requires a Vercel login).
-- QA and production have separate Neon projects and secrets.
+- QA and production have separate Neon projects and secrets. Neon URLs use `sslmode=verify-full`.
+- Functions run in `iad1` (`vercel.json`), next to the databases.
 
 ## CI/CD and testing (0009)
-
-Set up:
 
 - `.github/workflows/ci.yml` runs three jobs on PRs into `dev` and `main`: `checks` (lint, type-check, unit tests), `build` (no database), and `integration` (`db:migrate`, `db:check`, and `test:integration` on a Postgres 18 service). Don't add path filters or rename the jobs.
 - `.github/workflows/deploy.yml` runs on pushes to `dev` and `main`: it calls `ci.yml`, then builds and deploys with the Vercel CLI. Vercel's Git deployments are off (`vercel.json`).
   - `deploy-qa` (`dev`, `QA` GitHub environment) starts automatically after the checks pass. Never use `--prod` in it.
   - `deploy-production` (`main`, `PROD` GitHub environment) waits for the owner's approval.
+  - Both deploy jobs run `db:migrate` after the build and before the deploy, so a failed migration stops the deploy. Set `DATABASE_URL_UNPOOLED` from the matching GitHub environment, on that step only. Never run `db:check` against Neon.
   - Each branch has its own concurrency group. Never cancel a deploy in progress.
 - The Vercel CLI version is pinned in `deploy.yml`. Bump it by hand.
 - Vitest projects: `unit` (`*.test.ts`) and `integration` (`*.integration.test.ts`). `server-only` is aliased to an empty module in `vitest.config.mts`.
@@ -80,10 +80,6 @@ Set up:
 - Remove `--passWithNoTests` from the `test` script when adding the first service test.
 - Pages must not read the database at build time.
 - No end-to-end tests before the MVP release.
-
-Not set up yet: Neon and migrations in the deploy jobs (#18). When adding them:
-
-- Both deploy jobs apply migrations after the build and before the deploy.
 
 ## MVP scope
 

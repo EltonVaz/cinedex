@@ -15,7 +15,7 @@ The next release adds user accounts, movie ratings, and a watchlist. See the [pr
 
 - Next.js 16 (App Router), React, and TypeScript
 - Tailwind CSS
-- Postgres 18 (local Docker; Neon chosen for QA and production, not yet connected)
+- Postgres 18 (local Docker; Neon for QA and production)
 - Plain SQL migrations (Postgrator) and typed SQL queries (PgTyped)
 - Better Auth (chosen, not yet added)
 - Vercel (production and QA hosting)
@@ -104,7 +104,7 @@ Pull requests into `dev` and `main` run all of these except `db:types` in GitHub
 
 Feature branches merge into `dev` (QA) through pull requests. Releases merge `dev` into `main` (production) and are tagged.
 
-Merging to `dev` deploys to QA once the checks pass. Production deploys also wait for manual approval.
+Merging to `dev` deploys to QA once the checks pass. Production deploys also wait for manual approval. Both apply database migrations after the build and before the deploy, and a failed migration stops the deploy.
 
 ## Data attribution
 
