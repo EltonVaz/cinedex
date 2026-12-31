@@ -28,7 +28,7 @@ First release, `v2027.1.0`, in this order:
 9. Mobile and accessibility pass (#24)
 10. Final QA, README, and the release (#25)
 
-Next release, `v2027.2.0`, in this order (issues not written yet):
+Next release, `v2027.2.0`. Finish #29 first: stop migration errors from printing row values in public logs. Then, in this order (issues not written yet):
 
 11. Email/password accounts
 12. Rate movies (our own ratings)
@@ -86,8 +86,10 @@ Updated 2026-12-30. Update this section when a work item is finished.
 - **Live:** https://cinedex-app.vercel.app (starter page). Deployed by GitHub Actions from `main` after approval in the `PROD` environment.
 - **QA:** https://cinedex-app-qa.vercel.app (requires a Vercel login). Deployed automatically from `dev` after the checks pass.
 - **Released:** nothing yet. The first release is `v2027.1.0`.
-- **Done from the MVP scope:** items 1-3 (#8, #9, #10) and the first half of item 4 (#17): local Postgres, SQL migrations, typed queries, and integration tests in CI. No deployed environment has a database yet.
-- **Next:** #18, create the Neon databases and add migrations to the QA and production pipeline.
+- **Done from the MVP scope:** items 1-3 (#8, #9, #10) and the first half of item 4 (#17): local Postgres, SQL migrations, typed queries, and integration tests in CI.
+- **In progress:** #18. Both Neon projects exist, and both deploy jobs apply migrations before deploying. Still to do: confirm a failed migration stops the QA deploy, then run the first QA and production migrations.
+- **Next:** #19, movie search.
+- **Before accounts (`v2027.2.0`):** #29 must be finished before any personal data is stored.
 - **Planned:** an untagged `dev` to `main` merge as the last step of #18, to test the production deploy job and the first production migration before release day. After that, `main` waits for TMDB attribution (#22).
 - **Open follow-up:** #15, confirm Dependabot updates deploy to QA.
 

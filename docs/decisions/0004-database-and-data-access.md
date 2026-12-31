@@ -66,6 +66,7 @@ Ruled out: PlanetScale (no free tier since April 2024), Turso (SQLite, conflicti
 **Neon operations**
 - Free plan: hitting a monthly limit suspends compute until the next month. Accepted for a portfolio project; check usage in the Neon console after launch.
 - First request after 5 minutes idle pays a cold start of a few hundred ms. Accepted.
+- Use `sslmode=verify-full` in every Neon connection string. Neon's default is `sslmode=require`. `pg` 8 treats both the same but prints a warning for `require`, and `pg` 9 will make `require` less strict.
 - Don't enable automatic per-preview Neon branches for the MVP (the 10-branch cap can block deployments). Revisit with cleanup after the MVP release (`v2027.1.0`).
 
 **Effects on open decisions**

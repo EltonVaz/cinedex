@@ -76,7 +76,8 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
     "git": {
       "deploymentEnabled": false
     },
-    "installCommand": "npm ci"
+    "installCommand": "npm ci",
+    "regions": ["iad1"]
   }
   ```
 
@@ -85,6 +86,14 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 - QA deployments pass the branch name to the CLI (`--git-branch` when pulling, `githubDeployment=1` and `githubCommitRef` metadata when deploying) so `dev`'s variables and domain apply.
 - Give QA a fixed `*.vercel.app` address by assigning a project domain to the `dev` branch. The GitHub repository is connected to the Vercel project for this. Vercel's GitHub app can access only this repository.
 - Deploy `main` first. A new Vercel project's first deployment is always production.
+
+**Production checklist**
+
+One approval covers the build, the migrations, and the deploy, so check everything before approving.
+
+- Before merging `dev` into `main`: the latest QA deploy passed, QA works, and the new migrations are the expected ones and only add things. Use a merge commit.
+- Before approving: the run is for that merge on `main`, and all its checks passed.
+- After it finishes: the log lists the expected migrations, and the live site works.
 
 **Rollback**
 
@@ -100,7 +109,9 @@ A push to `dev` or `main` runs these steps in order, stopping at the first failu
 - Migrations use Neon's direct connection (`DATABASE_URL_UNPOOLED`). The app keeps using the pooled one.
 - If a migration fails, all pending migrations roll back, nothing deploys, and the old version stays live. Fix it through a new PR.
 - The old code runs briefly on the new schema, and stays on it if the deploy step fails. Schema changes must therefore work with the previous version: add first, remove in a later release.
+- If the migrations succeed but the deploy step fails for a temporary reason, re-run the failed job. Migrations that already ran are skipped. If the code is the problem, fix it through a new PR and leave the database as it is.
 - Rolling back a deployment doesn't undo its migrations.
+- A failed migration prints the full database error, which can include values from the failing row, and this repo's Actions logs are public. Before accounts ship (`v2027.2.0`, #29), change the script so it doesn't print row values.
 - Pages must not read the database at build time, because the build runs before migrations.
 
 **Secrets**

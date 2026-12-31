@@ -44,6 +44,10 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       # Installs dependencies with the installCommand in vercel.json.
       - run: vercel build
+      # If this fails, nothing deploys.
+      - run: npm run db:migrate
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
       # The metadata links the deployment to dev, so dev's domain points to it.
       - run: vercel deploy --prebuilt --meta githubDeployment=1 --meta githubCommitRef=dev
         env:
@@ -72,6 +76,10 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       # Installs dependencies with the installCommand in vercel.json.
       - run: vercel build --prod
+      # If this fails, nothing deploys.
+      - run: npm run db:migrate
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
       - run: vercel deploy --prebuilt --prod
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
