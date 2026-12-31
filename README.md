@@ -2,29 +2,29 @@
 
 A movie tracking web app for finding, rating, and saving movies to watch.
 
-**Status:** early development, not deployed yet
+**Status:** early development. The starter page is live at <https://cinedex-app.vercel.app>.
 
 ## Planned MVP
 
 - Search for movies
 - View movie details
 
-If time allows before the first release: user accounts, movie ratings, a watchlist, and streaming platforms. See the [project brief](docs/project-brief.md) for the full scope.
+The next release adds user accounts, movie ratings, and a watchlist. See the [project brief](docs/project-brief.md) for the full scope.
 
 ## Tech stack
 
 - Next.js 16 (App Router), React, and TypeScript
 - Tailwind CSS
-- Neon Postgres (chosen, not yet added)
-- Drizzle ORM (chosen, not yet added)
+- Postgres 18 (local Docker; Neon for QA and production)
+- Plain SQL migrations (Postgrator) and typed SQL queries (PgTyped)
 - Better Auth (chosen, not yet added)
-- Vercel (chosen, not yet set up)
-- GitHub Actions (pull request checks; deployment not yet set up)
-- Vitest (unit tests)
+- Vercel (production and QA hosting)
+- GitHub Actions (pull request checks and deployments)
+- Vitest (unit and integration tests)
 
 ## Getting started
 
-Requires Node 24.
+Requires Node 24, plus Docker (OrbStack or Docker Desktop) for the database.
 
 ```bash
 nvm use
@@ -32,20 +32,58 @@ npm install
 npm run dev
 ```
 
-Then open <http://localhost:3000>.
+Then open <http://localhost:3000>. The starter page doesn't use the database yet.
 
-Other commands:
+### Local database
+
+1. Start Postgres. The first start creates two databases: `cinedex` for development and `cinedex_test` for integration tests.
+
+   ```bash
+   docker compose up -d --wait
+   ```
+
+2. Add these lines to `.env.local` (throwaway local credentials):
+
+   ```bash
+   DATABASE_URL=postgresql://cinedex:cinedex@localhost:5432/cinedex
+   DATABASE_URL_UNPOOLED=postgresql://cinedex:cinedex@localhost:5432/cinedex
+   ```
+
+3. Apply the migrations:
+
+   ```bash
+   npm run db:migrate
+   ```
+
+`docker compose down` stops Postgres and keeps the data. `docker compose down -v` also deletes the data.
+
+To change the database:
+
+1. Add the next numbered file to [database/migrations/](database/migrations/), such as `0002.do.ddl-add-movie-details.sql`. Use `ddl` for structure changes and `dml` for data changes. Never edit a migration after it is merged.
+2. Run `npm run db:migrate`.
+3. Update the queries in [database/queries/](database/queries/) if needed, then run `npm run db:types`.
+4. Commit the SQL and the generated `.queries.ts` files together.
+
+See [decision record 0010](docs/decisions/0010-sql-migrations-and-queries.md) for the full rules.
+
+### Commands
 
 ```bash
 npm run lint       # ESLint
 npm run typecheck  # generate route types, then type-check
-npm test           # unit tests
+npm test           # unit tests, no database needed
 npm run build      # production build
+
+# Database: these need Postgres running
+npm run db:migrate        # apply migrations
+npm run db:types          # generate types for the SQL queries
+npm run db:check          # fail if the query types are out of date
+npm run test:integration  # integration tests
 ```
 
-Pull requests into `dev` and `main` run all four in GitHub Actions.
+Pull requests into `dev` and `main` run all of these except `db:types` in GitHub Actions.
 
-[.env.example](.env.example) lists the variables needed by upcoming features.
+[.env.example](.env.example) lists all environment variables. Some are for upcoming features.
 
 ## Documentation
 
@@ -60,10 +98,13 @@ Pull requests into `dev` and `main` run all four in GitHub Actions.
   - [0007: Release versioning](docs/decisions/0007-release-versioning.md)
   - [0008: Hosting and deployment](docs/decisions/0008-hosting-and-deployment.md)
   - [0009: CI/CD and testing](docs/decisions/0009-ci-cd-and-testing.md)
+  - [0010: SQL migrations and queries](docs/decisions/0010-sql-migrations-and-queries.md)
 
 ## Workflow
 
 Feature branches merge into `dev` (QA) through pull requests. Releases merge `dev` into `main` (production) and are tagged.
+
+Merging to `dev` deploys to QA once the checks pass. Production deploys also wait for manual approval. Both apply database migrations after the build and before the deploy, and a failed migration stops the deploy.
 
 ## Data attribution
 

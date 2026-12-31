@@ -1,12 +1,12 @@
 # 0005: Authentication
 
-- **Status:** Accepted. Sign-in methods reduced on 2026-12-24 during MVP scope planning: GitHub OAuth and the demo account were dropped.
+- **Status:** Accepted. Sign-in methods reduced on 2026-12-24 during MVP scope planning: GitHub OAuth and the demo account were dropped. Updated 2026-12-29: connects through `pg` instead of the Drizzle adapter (0010).
 - **Date:** 2026-12-24
 - **Decider:** Project owner
 
 ## Context
 
-The brief requires real user auth. The app is Next.js 16 App Router on serverless functions (0003), with Neon Postgres and Drizzle (0004). Requirements: free tiers only, a current App Router integration, sound security basics (password hashing, session expiry, CSRF), and shippable by Jan 3, 2027.
+The brief requires real user auth. The app is Next.js 16 App Router on serverless functions (0003), with Neon Postgres (0004) and plain SQL (0010). Requirements: free tiers only, a current App Router integration, sound security basics (password hashing, session expiry, CSRF), and shippable by Jan 3, 2027.
 
 Constraint found during research: free transactional email (e.g., Resend: 100/day, 3,000/month) can only send to arbitrary recipients from a **verified domain you own**. The project has no domain yet (#5), so email verification, password reset, and magic links can't ship in the MVP.
 
@@ -22,7 +22,7 @@ Ruled out: Auth.js / NextAuth (security-patch maintenance only; its maintainers 
 
 ## Decision
 
-**Better Auth (stable 1.7.x), using the Drizzle adapter on our Neon database.**
+**Better Auth (stable 1.7.x), connected to our Neon database through `pg`.**
 
 **Sign-in method**
 - **Email + password, without email verification.**
@@ -30,7 +30,7 @@ Ruled out: Auth.js / NextAuth (security-patch maintenance only; its maintainers 
 **Dropped on 2026-12-24**
 - GitHub OAuth and a seeded demo account. Both were in the original decision, but the owner chose a smaller scope.
 
-Accounts ship together with ratings, if there's time before `v2027.1.0`. Otherwise both move to the next release.
+Accounts ship together with ratings in `v2027.2.0` (updated 2026-12-29).
 
 **Deferred until a verified sending domain exists (post-MVP)**
 - Email verification, password reset, magic links (Resend free tier).
@@ -51,7 +51,7 @@ Accounts ship together with ratings, if there's time before `v2027.1.0`. Otherwi
 
 **Implementation**
 - `lib/auth.ts` (server config) and `lib/auth-client.ts` (client); route handler at `app/api/auth/[...all]/route.ts` via `toNextJsHandler`.
-- Generate Better Auth's tables (`user`, `session`, `account`, `verification`) as Drizzle schema and migrate them like our own tables (0004).
+- Generate Better Auth's tables (`user`, `session`, `account`, `verification`) as SQL with its command-line tool, and add them as a numbered migration (0010). Don't use its `migrate` command, which changes the database directly.
 - Check sessions on the server (Server Components / Route Handlers). Treat the Next.js 16 `proxy.ts` only as an optimistic redirect, never the only check.
 - App tables (`ratings`, `watchlist_items`) reference `user.id`.
 - Tests: integration tests for sign-up, sign-in, sign-out, and protected-route access.
@@ -70,4 +70,5 @@ Accounts ship together with ratings, if there's time before `v2027.1.0`. Otherwi
 
 **Unverified / to re-check**
 - Exact Better Auth option name for database-backed rate-limit storage: confirm in the 1.7 docs at setup.
+- Whether to put Better Auth's tables in their own `auth` schema (0010). It would keep them apart from our tables, and `user` is a reserved word in Postgres. Decide when building accounts, and check that it works with Neon's pooled connection.
 - Pin the exact `better-auth` version at setup and note it in `CLAUDE.md` (1.8 is in beta).

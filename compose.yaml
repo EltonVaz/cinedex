@@ -1,0 +1,24 @@
+# Local development only. These credentials are throwaway.
+services:
+  postgres:
+    # Keep the major version the same as the Neon projects'.
+    image: postgres:18
+    environment:
+      POSTGRES_USER: cinedex
+      POSTGRES_PASSWORD: cinedex
+      POSTGRES_DB: cinedex
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Postgres 18 images store data under this path, not /var/lib/postgresql/data.
+      - postgres-data:/var/lib/postgresql
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Check over TCP: the temporary server used during setup only has a socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "cinedex", "-d", "cinedex"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  postgres-data:

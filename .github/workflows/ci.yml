@@ -45,3 +45,36 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABASE_URL_UNPOOLED: postgresql://cinedex:cinedex@localhost:5432/cinedex_test
+    services:
+      postgres:
+        image: postgres:18
+        # Throwaway values. They match the fixed URL in lib/db/test-setup.ts.
+        env:
+          POSTGRES_USER: cinedex
+          POSTGRES_PASSWORD: cinedex
+          POSTGRES_DB: cinedex_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U cinedex -d cinedex_test"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run db:migrate
+      - run: npm run db:check
+      - run: npm run test:integration
