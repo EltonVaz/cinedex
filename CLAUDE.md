@@ -78,7 +78,6 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 - The Vercel CLI version is pinned in `deploy.yml`. Bump it by hand.
 - Vitest projects: `unit` (`*.test.ts`) and `integration` (`*.integration.test.ts`). `server-only` is aliased to an empty module in `vitest.config.mts`.
 - Integration tests always use `cinedex_test` at the fixed URL in `lib/db/test-setup.ts`, never an environment variable. The setup applies migrations first.
-- Remove `--passWithNoTests` from the `test` script when adding the first service test.
 - Pages must not read the database at build time.
 - No end-to-end tests before the MVP release.
 

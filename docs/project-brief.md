@@ -40,7 +40,11 @@ Accounts and ratings ship together.
 
 Later:
 - Streaming platforms on the details page
-- Popular movies on the home page
+- Trending movies on the home page: this week's top 5 from TMDB, below the search box (idea from #19)
+- Search suggestions: a dropdown of matching movies while typing; choosing one opens its details page. Wait for a pause in typing to limit TMDB calls, and support the keyboard and screen readers. Needs #21 (idea from #19)
+- Director in search results, using directors already saved in our database (#20) where possible (idea from #19)
+- More than 20 search results: load the next 20 automatically when scrolling. Keep the TMDB credit reachable, and keep the scroll position when going back (idea from #19)
+- Sort search results by rating: TMDB's or our own users' ratings, falling back to TMDB's default order. TMDB's search can't sort, so decide how to sort beyond the movies already loaded (idea from #19)
 - Light mode. The MVP is dark only
 - See ratings from popular external sources (e.g., IMDb, Rotten Tomatoes). This also adds the `imdb_id` column to `movies` (0001)
 - Side-by-side comparison of external ratings and community ratings

@@ -34,6 +34,12 @@ npm run dev
 
 Then open <http://localhost:3000>. The app doesn't use the database yet.
 
+Search needs a free TMDB [API Read Access Token](https://www.themoviedb.org/settings/api). Add it to `.env.local`, then restart the dev server:
+
+```bash
+TMDB_API_READ_ACCESS_TOKEN=your-token
+```
+
 ### Local database
 
 1. Start Postgres. The first start creates two databases: `cinedex` for development and `cinedex_test` for integration tests.
@@ -109,7 +115,7 @@ Merging to `dev` deploys to QA once the checks pass. Production deploys also wai
 
 ## Data attribution
 
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.
 
 Streaming availability data will come from JustWatch, via TMDB.
 
