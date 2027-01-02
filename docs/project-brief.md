@@ -14,32 +14,34 @@ Don't assume fixed weekly hours. Plan by release, sized by scope, and keep the b
 - From Dec 24: repo setup, hello-world deploy, then build and release `v2027.1.0`, followed by `v2027.2.0`. No hard deadlines.
 
 ## MVP scope
-Agreed on 2026-12-24, updated on 2026-12-29.
+Agreed on 2026-12-24, updated on 2027-01-01.
 
 First release, `v2027.1.0`, in this order:
 1. CI: lint, type-check, unit tests, build (#8)
 2. Hello-world deploy to production (#9)
 3. QA environment on `dev` (#10)
 4. Database setup and tests against Postgres (#17), then migrations in the QA and production pipeline (#18)
-5. Movie search (#19)
-6. Movie data and caching (#20), then the movie details page (#21)
-7. TMDB attribution: footer and About page (#22)
-8. Error, loading, and not-found states (#23)
-9. Mobile and accessibility pass (#24)
-10. Final QA, README, and the release (#25)
+5. Site layout and shared styles (#33)
+6. Movie search (#19)
+7. Movie data and caching (#20), then the movie details page (#21)
+8. TMDB attribution: footer and About page (#22)
+9. Error, loading, and not-found states (#23)
+10. Mobile and accessibility pass (#24)
+11. Final QA, README, and the release (#25)
 
 Next release, `v2027.2.0`. Finish #29 first: stop migration errors from printing row values in public logs. Then, in this order (issues not written yet):
 
-11. Email/password accounts
-12. Rate movies (our own ratings)
-13. "My ratings" page
-14. Watchlist
+12. Email/password accounts
+13. Rate movies (our own ratings)
+14. "My ratings" page
+15. Watchlist
 
 Accounts and ratings ship together.
 
 Later:
 - Streaming platforms on the details page
 - Popular movies on the home page
+- Light mode. The MVP is dark only
 - See ratings from popular external sources (e.g., IMDb, Rotten Tomatoes). This also adds the `imdb_id` column to `movies` (0001)
 - Side-by-side comparison of external ratings and community ratings
 - Reviews and a watch diary
@@ -81,14 +83,14 @@ Real user auth, sensible schema design, third-party API integration with caching
 - Releases use calendar versioning, `vYEAR.RELEASE.PATCH` (see 0007). The first release (`v2027.1.0`) is the deployed MVP.
 
 ## Current status
-Updated 2026-12-30. Update this section when a work item is finished.
+Updated 2027-01-01. Update this section when a work item is finished.
 
 - **Live:** https://cinedex-app.vercel.app (starter page). Deployed by GitHub Actions from `main` after approval in the `PROD` environment.
-- **QA:** https://cinedex-app-qa.vercel.app (requires a Vercel login). Deployed automatically from `dev` after the checks pass.
+- **QA:** https://cinedex-app-qa.vercel.app (shared header and an empty home page; requires a Vercel login). Deployed automatically from `dev` after the checks pass.
 - **Released:** nothing yet. The first release is `v2027.1.0`.
 - **Databases:** separate Neon projects for QA and production. Both have an empty `movies` table. No page reads the database yet.
-- **Done from the MVP scope:** items 1-4 (#8, #9, #10, #17, #18). Migrations run automatically before each QA and production deploy, and a failed migration stops the deploy.
-- **Next:** #19, movie search.
+- **Done from the MVP scope:** items 1-5 (#8, #9, #10, #17, #18, #33). Migrations run automatically before each QA and production deploy, and a failed migration stops the deploy.
+- **Next:** #19, movie search. It also fills the home page.
 - **Before accounts (`v2027.2.0`):** #29 must be finished before any personal data is stored.
 - **On hold:** no more merges to `main` until TMDB attribution is done (#22).
 - **Open follow-ups:**
@@ -102,7 +104,7 @@ Updated 2026-12-30. Update this section when a work item is finished.
 - [x] Hosting chosen
 - [x] CI/CD chosen
 - [x] MVP scope defined
-- [x] Backlog written for `v2027.1.0` (#8-#10, #17-#25)
+- [x] Backlog written for `v2027.1.0` (#8-#10, #17-#25, #33)
 - [x] Release plan drafted
 - [x] Repo set up (scaffold, docs, Dependabot, branch protection)
 - [ ] GitHub Projects board, labels, and issue templates set up
@@ -119,3 +121,4 @@ Updated 2026-12-30. Update this section when a work item is finished.
 - 0008 (2026-12-24): Vercel Hobby, one project: `main` is production, `dev` is QA on a fixed preview URL; other branches don't deploy. Separate Neon projects for QA and production. No custom domain for the MVP. See `docs/decisions/0008-hosting-and-deployment.md`.
 - 0009 (2026-12-24): GitHub Actions runs checks, then migrations, then deploys to Vercel with the CLI; Vercel's Git deployments are off. QA deploys automatically; production waits for approval. Vitest for unit and integration tests; end-to-end tests come after the MVP. See `docs/decisions/0009-ci-cd-and-testing.md`.
 - 0010 (2026-12-29): Plain SQL instead of Drizzle. Postgrator runs numbered migrations in `database/migrations/`; PgTyped generates typed functions from SQL query files. See `docs/decisions/0010-sql-migrations-and-queries.md`.
+- 0011 (2027-01-01): Dark only, red-orange accent, and the Sora font, with one shared header. See `docs/decisions/0011-visual-design.md`.
