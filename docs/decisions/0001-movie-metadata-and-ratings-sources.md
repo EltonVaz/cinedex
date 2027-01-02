@@ -1,6 +1,6 @@
 # 0001: Movie metadata, posters, and external ratings sources
 
-- **Status:** Accepted. Updated 2026-12-29: `imdb_id` is added with external ratings, not in the MVP.
+- **Status:** Accepted. Updated 2026-12-29: `imdb_id` is added with external ratings, not in the MVP. Updated 2027-01-02: checked against TMDB's full API terms (#19).
 - **Date:** 2026-12-18
 - **Decider:** Project owner
 
@@ -30,7 +30,7 @@ Also noted:
 ## Consequences
 
 **Terms we must follow**
-- TMDB: non-commercial only; show the TMDB logo plus the notice "This product uses the TMDB API but is not endorsed or certified by TMDB" (logo less prominent than our own branding); never cache TMDB data longer than 6 months; no derivative APIs; no AI/ML training on TMDB data; don't use TMDB as general image hosting.
+- TMDB: non-commercial only; show the TMDB logo (less prominent than our own branding) plus the notice from section 3 of its [API terms](https://www.themoviedb.org/api-terms-of-use), not the shorter one in its FAQ; never keep TMDB data longer than 6 months, so refresh or delete older rows instead of only hiding them; no derivative APIs; no AI or machine learning features that use TMDB data, including training; don't use TMDB as general image hosting.
 - OMDb: content is CC BY-NC 4.0, so credit OMDb and no commercial use. Free key: 1,000 requests/day. No high-res poster API on the free key, so posters always come from TMDB.
 
 **Design**
@@ -45,4 +45,4 @@ Also noted:
 **Unverified / to re-check**
 - OMDb's rights to redistribute RT and Metacritic scores, and its caching rules, aren't documented. Re-check omdbapi.com before building the ratings feature. Accepted risk for a non-commercial project: label each score with its source wherever it's shown.
 - TMDB's rate limit is a soft limit that can change without notice; build backoff on HTTP 429.
-- The TMDB terms were read via a search excerpt (the page blocks automated fetching); skim the full page once at signup.
+- Resolved 2027-01-02 (#19): the full TMDB API terms (last updated 2023-10-20) were checked against our plans. They list "search engine" among examples of commercial use. We read that as not covering a free, non-commercial portfolio app, but TMDB hasn't confirmed it.

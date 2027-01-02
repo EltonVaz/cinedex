@@ -40,7 +40,11 @@ Accounts and ratings ship together.
 
 Later:
 - Streaming platforms on the details page
-- Popular movies on the home page
+- Trending movies on the home page: this week's top 5 from TMDB, below the search box (idea from #19)
+- Search suggestions: a dropdown of matching movies while typing; choosing one opens its details page. Wait for a pause in typing to limit TMDB calls, and support the keyboard and screen readers. Needs #21 (idea from #19)
+- Director in search results, using directors already saved in our database (#20) where possible (idea from #19)
+- More than 20 search results: load the next 20 automatically when scrolling. Keep the TMDB credit reachable, and keep the scroll position when going back (idea from #19)
+- Sort search results by rating: TMDB's or our own users' ratings, falling back to TMDB's default order. TMDB's search can't sort, so decide how to sort beyond the movies already loaded (idea from #19)
 - Light mode. The MVP is dark only
 - See ratings from popular external sources (e.g., IMDb, Rotten Tomatoes). This also adds the `imdb_id` column to `movies` (0001)
 - Side-by-side comparison of external ratings and community ratings
@@ -83,14 +87,14 @@ Real user auth, sensible schema design, third-party API integration with caching
 - Releases use calendar versioning, `vYEAR.RELEASE.PATCH` (see 0007). The first release (`v2027.1.0`) is the deployed MVP.
 
 ## Current status
-Updated 2027-01-01. Update this section when a work item is finished.
+Updated 2027-01-02. Update this section when a work item is finished.
 
 - **Live:** https://cinedex-app.vercel.app (starter page). Deployed by GitHub Actions from `main` after approval in the `PROD` environment.
-- **QA:** https://cinedex-app-qa.vercel.app (shared header and an empty home page; requires a Vercel login). Deployed automatically from `dev` after the checks pass.
+- **QA:** https://cinedex-app-qa.vercel.app (home page with movie search, and a temporary page for each movie; requires a Vercel login). Deployed automatically from `dev` after the checks pass.
 - **Released:** nothing yet. The first release is `v2027.1.0`.
 - **Databases:** separate Neon projects for QA and production. Both have an empty `movies` table. No page reads the database yet.
-- **Done from the MVP scope:** items 1-5 (#8, #9, #10, #17, #18, #33). Migrations run automatically before each QA and production deploy, and a failed migration stops the deploy.
-- **Next:** #19, movie search. It also fills the home page.
+- **Done from the MVP scope:** items 1-6 (#8, #9, #10, #17, #18, #33, #19). Migrations run automatically before each QA and production deploy, and a failed migration stops the deploy.
+- **Next:** #20, movie data and caching. It gets a movie's details from TMDB and saves them in the database.
 - **Before accounts (`v2027.2.0`):** #29 must be finished before any personal data is stored.
 - **On hold:** no more merges to `main` until TMDB attribution is done (#22).
 - **Open follow-ups:**
