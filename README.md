@@ -32,7 +32,7 @@ npm install
 npm run dev
 ```
 
-Then open <http://localhost:3000>. The starter page doesn't use the database yet.
+Then open <http://localhost:3000>. The app doesn't use the database yet.
 
 ### Local database
 
@@ -99,6 +99,7 @@ Pull requests into `dev` and `main` run all of these except `db:types` in GitHub
   - [0008: Hosting and deployment](docs/decisions/0008-hosting-and-deployment.md)
   - [0009: CI/CD and testing](docs/decisions/0009-ci-cd-and-testing.md)
   - [0010: SQL migrations and queries](docs/decisions/0010-sql-migrations-and-queries.md)
+  - [0011: Visual design](docs/decisions/0011-visual-design.md)
 
 ## Workflow
 

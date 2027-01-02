@@ -34,6 +34,7 @@ Single full-stack Next.js app. Create the `lib/` layers as features need them.
 - Secrets live only in server environment variables. Provider modules import `server-only`.
 - Never use the `NEXT_PUBLIC_` prefix for keys or secrets.
 - Use Server Components and Route Handlers. No Cache Components or PPR before the MVP release (`v2027.1.0`).
+- Dark only. Use the shared color and font names from `app/globals.css`, not new color values (0011).
 - Ask the owner before choosing any username, password, or other credential, even for local use.
 - Keep these pinned to exact versions: `postgrator` 8.0.1, `@pgtyped/runtime` 2.6.0, `@pgtyped/cli` 2.6.0, `pg` 8.23.1, `@types/pg` 8.23.1.
 - When added, keep `better-auth` on 1.7.x (not 1.8) and record its exact version here.
