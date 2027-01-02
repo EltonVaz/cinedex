@@ -87,14 +87,14 @@ Real user auth, sensible schema design, third-party API integration with caching
 - Releases use calendar versioning, `vYEAR.RELEASE.PATCH` (see 0007). The first release (`v2027.1.0`) is the deployed MVP.
 
 ## Current status
-Updated 2027-01-01. Update this section when a work item is finished.
+Updated 2027-01-02. Update this section when a work item is finished.
 
 - **Live:** https://cinedex-app.vercel.app (starter page). Deployed by GitHub Actions from `main` after approval in the `PROD` environment.
-- **QA:** https://cinedex-app-qa.vercel.app (shared header and an empty home page; requires a Vercel login). Deployed automatically from `dev` after the checks pass.
+- **QA:** https://cinedex-app-qa.vercel.app (home page with movie search, and a temporary page for each movie; requires a Vercel login). Deployed automatically from `dev` after the checks pass.
 - **Released:** nothing yet. The first release is `v2027.1.0`.
 - **Databases:** separate Neon projects for QA and production. Both have an empty `movies` table. No page reads the database yet.
-- **Done from the MVP scope:** items 1-5 (#8, #9, #10, #17, #18, #33). Migrations run automatically before each QA and production deploy, and a failed migration stops the deploy.
-- **Next:** #19, movie search. It also fills the home page.
+- **Done from the MVP scope:** items 1-6 (#8, #9, #10, #17, #18, #33, #19). Migrations run automatically before each QA and production deploy, and a failed migration stops the deploy.
+- **Next:** #20, movie data and caching. It gets a movie's details from TMDB and saves them in the database.
 - **Before accounts (`v2027.2.0`):** #29 must be finished before any personal data is stored.
 - **On hold:** no more merges to `main` until TMDB attribution is done (#22).
 - **Open follow-ups:**
